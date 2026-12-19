@@ -61,6 +61,7 @@ button {
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 16px;
+    border-radius: 0 50px 0;
 }
 
 .titulo-seccion {
@@ -78,7 +79,7 @@ button {
 }
 
 .titulo-seccion.titulo-cyan {
-    color: #0FAEBF;
+    color: #0ebed1;
 }
 
 .subtitulo {
@@ -104,15 +105,20 @@ button {
     color: #e5e7eb;
 }
 
+.biografia-texto .lista-estudios {
+    color: #e6e6e6;
+}
+
 /* ============ NAVEGACIÓN ============ */
 .navegacion {
-    background-color: #023E73;
+    background-color: #023e73c2;
     color: #fff;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 50;
+    border-radius: 0 0 10px 10px;
 }
 
 .navegacion-fila {
@@ -224,9 +230,9 @@ button {
 
 /* ============ HERO ============ */
 .hero {
-    padding-top: 80px;
     background: linear-gradient(to bottom, #0FAEBF, #023E73);
     color: #fff;
+    padding: 80px 10px 0;
 }
 
 .hero-contenido {
@@ -300,7 +306,7 @@ button {
 
 /* ============ SOBRE NOSOTROS ============ */
 .seccion-nosotros {
-    padding: 80px 0;
+    padding: 80px 10px;
 }
 
 .bloque-descripcion {
@@ -321,8 +327,8 @@ button {
 
 /* ============ BIOGRAFÍA (full width) ============ */
 .seccion-biografia {
-    background-color: #023E73;
-    color: #fff;
+    background: linear-gradient(135deg, #90ccc7 0%, #3070a3 100%);
+    color: #183b56;
     padding: 80px 0;
     width: 100vw;
     position: relative;
@@ -333,25 +339,41 @@ button {
 }
 
 .biografia-interior {
-    padding: 0 16px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 30px;
 }
 
-.biografia-imagen {
-    display: flex;
-    justify-content: center;
-}
-
-.foto-biografia {
-    border-radius: 8px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .25);
-    width: 320px;
-    height: auto;
+.biografia-contenido {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.82);
+    border: 1px solid #bcd7d9;
+    border-radius: 20px;
+    box-shadow: 0 16px 40px rgba(24, 59, 86, 0.10);
+    padding: 40px;
 }
 
 .biografia-texto {
     display: flex;
     flex-direction: column;
     gap: 24px;
+}
+
+.seccion-biografia .titulo-seccion.titulo-cyan {
+    color: #164555;
+}
+
+.seccion-biografia .parrafo-grande {
+    color: #183b56;
+}
+
+.seccion-biografia .parrafo-grande strong {
+    color: #176b87;
+}
+
+.seccion-biografia .biografia-texto .lista-estudios,
+.seccion-biografia .lista-estudios li {
+    color: #38586f;
 }
 
 .lista-estudios {
@@ -362,13 +384,28 @@ button {
 
 .lista-estudios li {
     margin-bottom: 8px;
-    color: #e5e7eb;
+    color: #38586f;
 }
 
 .separador-cyan {
     border: none;
-    border-top: 2px solid #0FAEBF;
-    margin: 48px 0;
+    border-top: 2px solid #164555;
+    margin: 48px 20px;
+}
+
+.seccion-biografia .titulo-certificados {
+    color: #164555;
+    font-weight: 700;
+}
+
+.seccion-biografia .tarjeta-certificado {
+    background-color: #ffffffd7;
+    border: 1px solid #c8dde0;
+    box-shadow: 0 8px 20px rgba(24, 59, 86, 0.10);
+}
+
+.seccion-biografia .certificado-titulo {
+    color: #164555;
 }
 
 .titulo-certificados {
@@ -376,7 +413,7 @@ button {
     font-weight: 600;
     text-align: center;
     margin: 0 0 32px 0;
-    color: #0FAEBF;
+    color: #b8faff;
 }
 
 .contenedor-certificados {
@@ -393,7 +430,7 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 200px;
+    width: 220px;
     aspect-ratio: 4/3;
     background-color: #d1d5db;
     border-radius: 12px;
@@ -508,7 +545,7 @@ button {
 
 /* ============ SERVICIOS ============ */
 .seccion-servicios {
-    padding: 80px 0;
+    padding: 80px 10px;
     background: #fff;
 }
 
@@ -570,7 +607,7 @@ button {
 }
 
 .tarjeta-atras {
-    background: #32628C;
+    background: #285277;
     color: #fff;
     transform: rotateY(180deg);
     display: flex;
@@ -586,12 +623,12 @@ button {
     font-weight: 700;
     margin: 0 0 16px 0;
     text-align: center;
-    color: #32628C;
+    color: #214c72;
     padding: 0 8px;
 }
 
 .servicio-titulo-atras {
-    color: #0FAEBF;
+    color: #39d6e7;
 }
 
 .servicio-imagen {
@@ -605,16 +642,18 @@ button {
 }
 
 .servicio-ver {
-    color: #0FAEBF;
+    color: #0e56b3;
     font-size: 14px;
     margin-top: 8px;
+    font-weight: 600;
 }
 
 .servicio-descripcion {
     font-size: 16px;
     line-height: 24px;
-    padding: 0 16px;
+    padding: 0 15px 0 20px;
     margin: 0;
+    text-align: left;
 }
 
 /* ============ CÓMO FUNCIONA ============ */
@@ -653,8 +692,9 @@ button {
 
 /* ============ ESCRÍBENOS ============ */
 .seccion-escribenos {
-    padding: 80px 0;
+    padding: 80px 10px;
     background: linear-gradient(to bottom, #E6E6E6, #F2F2F2);
+    /* display: flex; */
 }
 
 .grid-escribenos {
