@@ -25,7 +25,6 @@ function CertificadoMiniatura({ src, alt, titulo }: { src: string; alt: string; 
     </div>
   );
 }
-import { useRef } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import emailjs from "emailjs-com";
 const EMAILJS_BLOCK_KEY = "emailjs_last_sent";
@@ -141,7 +140,6 @@ function App() {
     otroMotivo: string;
     subject: string;
     message: string;
-    file: File | null;
   }>({
     name: "",
     email: "",
@@ -150,9 +148,10 @@ function App() {
     otroMotivo: "",
     subject: "",
     message: "",
-    file: null,
   });
   const [errors, setErrors] = useState<any>({});
+  const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [motiveTouched, setMotiveTouched] = useState(false);
   // Validación en tiempo real
   useEffect(() => {
     const newErrors: any = {};
@@ -162,7 +161,7 @@ function App() {
     if (form.email && form.email.length > 100) newErrors.email = "El correo no debe superar 100 caracteres.";
     if (form.phone && form.phone.length < 7) newErrors.phone = "Teléfono inválido.";
     if (form.phone && form.phone.length > 15) newErrors.phone = "El teléfono no debe superar 15 dígitos.";
-    if (!form.motivo) newErrors.motivo = "Selecciona un motivo.";
+    if ((hasSubmitted || motiveTouched) && !form.motivo) newErrors.motivo = "Selecciona un motivo.";
     if (form.motivo === "Otro" && !form.otroMotivo) newErrors.otroMotivo = "Especifica el motivo.";
     if (form.otroMotivo && form.otroMotivo.length > 100) newErrors.otroMotivo = "El motivo no debe superar 100 caracteres.";
     if (form.subject && form.subject.length < 3) newErrors.subject = "Tema demasiado corto.";
@@ -170,14 +169,12 @@ function App() {
     if (form.message && form.message.length < 10) newErrors.message = "El mensaje debe tener al menos 10 caracteres.";
     if (form.message && form.message.length > 500) newErrors.message = "El mensaje no debe superar 500 caracteres.";
     setErrors(newErrors);
-  }, [form]);
+  }, [form, hasSubmitted, motiveTouched]);
   const [loading, setLoading] = useState(false);
   const [recaptcha, setRecaptcha] = useState<string | null>(null);
   const [blockTime, setBlockTime] = useState<number>(0);
   const [showHistory, setShowHistory] = useState(false);
   const [history, setHistory] = useState<any[]>([]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
   useEffect(() => {
     // Cargar historial de mensajes enviados
     const hist = localStorage.getItem(EMAILJS_HISTORY_KEY);
@@ -308,7 +305,7 @@ function App() {
           <div className="flex flex-col md:flex-row items-center">
             <div className="md:w-1/2 space-y-6">
               <h1 className="text-3xl md:text-5xl font-bold">
-                Dr. Garcés | Consultorio Médico
+                Dr. Garces | Consultorio Médico
               </h1>
               <p className="text-xl italic">
                 Servimos con Dignidad y Honestidad.
@@ -450,16 +447,16 @@ function App() {
                   <ul className="list-disc list-inside space-y-2">
                     <li>Médico General - Universidad del Sinú</li>
                     <li>
-                      Especialista en Gerencia de la calidad y Auditor en salud
-                      - Universidad Cooperativa de Colombia
+                      Especialista en Gerencia de la calidad y Auditor en salud - Universidad Cooperativa de Colombia
                     </li>
                     <li>
-                      Especialista en Derecho Médico - Universidad
-                      Cooperativa de Colombia
+                      Especialista en Derecho Médico - Universidad Cooperativa de Colombia
                     </li>
                     <li>
-                      Especialista en Medicina Estética Facial y Corporal- Escuela Dr. Amin Ariza
+                      Educación continúa en Medicina Estética Facial y Corporal- Escuela Dr. Amin Ariza
                     </li>
+                    <li>
+                      Educación continúa en dérmatología - MediAcademiBogota                    </li>
                   </ul>
                 </div>
               </div>
@@ -669,10 +666,10 @@ function App() {
           <h2 className="text-4xl font-bold text-center mb-12 text-[#023E73]">
             Escríbenos
           </h2>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             {/* Texto a la izquierda */}
-            <div className="space-y-6">
-              <div className="flex flex-col items-center space-y-12 h-full justify-between">
+            <div className="order-2 space-y-6 md:order-1">
+              <div className="flex flex-col items-center gap-6">
                 <h3 className="text-2xl font-semibold text-[#32628C] text-center">
                   Escríbenos un mensaje
                 </h3>
@@ -705,12 +702,12 @@ function App() {
             </div>
 
             {/* Formulario a la derecha */}
-            <div className="bg-white p-8 rounded-lg shadow-lg">
+            <div className="order-1 bg-white p-5 rounded-xl shadow-lg sm:p-8 md:order-2">
               <h3 className="text-xl font-semibold mb-4 text-[#023E73]">
                 Formulario
               </h3>
               {/* Formulario con EmailJS */}
-              {/* Formulario con validación, loading, motivo, archivo, recaptcha, historial y animaciones */}
+              {/* Formulario con validación, loading, motivo, recaptcha e historial */}
               <form
                 className="space-y-4 animate-fadein"
                 onSubmit={async e => {
@@ -719,6 +716,7 @@ function App() {
                     alert(`Ya enviaste un mensaje. Espera ${Math.ceil(blockTime / 60000)} minuto(s).`);
                     return;
                   }
+                  setHasSubmitted(true);
                   // Validación avanzada
                   const newErrors: any = {};
                   if (!form.name || form.name.length < 3) newErrors.name = "El nombre debe tener al menos 3 caracteres.";
@@ -729,10 +727,6 @@ function App() {
                   if (!form.subject || form.subject.length < 3) newErrors.subject = "Tema demasiado corto.";
                   if (!form.message || form.message.length < 10) newErrors.message = "El mensaje debe tener al menos 10 caracteres.";
                   if (!recaptcha) newErrors.recaptcha = "Completa el reCAPTCHA.";
-                  if (form.file) {
-                    if (form.file.size > 5 * 1024 * 1024) newErrors.file = "El archivo no debe superar 5MB.";
-                    if (!/(jpg|jpeg|png)$/i.test(form.file.name)) newErrors.file = "Solo se permiten imágenes JPG o PNG.";
-                  }
                   setErrors(newErrors);
                   if (Object.keys(newErrors).length > 0) return;
                   setLoading(true);
@@ -760,8 +754,9 @@ function App() {
                     setHistory(newHistory);
                     localStorage.setItem(EMAILJS_HISTORY_KEY, JSON.stringify(newHistory));
                     alert("¡Tu mensaje fue enviado correctamente! Puedes enviar otro mensaje en 10 minutos.");
-                    setForm({ name: "", email: "", phone: "", motivo: "", otroMotivo: "", subject: "", message: "", file: null });
-                    if (fileInputRef.current) fileInputRef.current.value = "";
+                    setForm({ name: "", email: "", phone: "", motivo: "", otroMotivo: "", subject: "", message: "" });
+                    setHasSubmitted(false);
+                    setMotiveTouched(false);
                   } catch {
                     alert("Hubo un error al enviar el mensaje. Por favor intenta de nuevo más tarde.");
                   }
@@ -814,18 +809,32 @@ function App() {
                 </div>
                 <div>
                   <label htmlFor="motivo" className="block text-sm font-medium text-gray-700">Motivo de contacto</label>
-                  <select id="motivo" name="motivo" value={form.motivo} onChange={e => setForm(f => ({ ...f, motivo: e.target.value, otroMotivo: "" }))} className={`w-full px-4 py-2 rounded-lg border ${errors.motivo ? "border-red-500" : "border-gray-300"} text-gray-800 focus:ring-[#0FAEBF] focus:border-[#0FAEBF`}>
-                    <option value="">Selecciona una opción</option>
-                    <option value="Consulta médica">Consulta médica</option>
-                    <option value="Solicitud de cita">Solicitud de cita</option>
-                    <option value="Resultados de laboratorio">Resultados de laboratorio</option>
-                    <option value="Asesoría anticonceptiva">Asesoría anticonceptiva</option>
-                    <option value="Interpretación de imágenes">Interpretación de imágenes</option>
-                    <option value="Procedimientos menores">Procedimientos menores</option>
-                    <option value="Asesoría médico-legal">Asesoría médico-legal</option>
-                    <option value="Atención domiciliaria">Atención domiciliaria</option>
-                    <option value="Otro">Otro</option>
-                  </select>
+                  <div className="relative w-full sm:max-w-md">
+                    <select
+                      id="motivo"
+                      name="motivo"
+                      value={form.motivo}
+                      onBlur={() => setMotiveTouched(true)}
+                      onChange={e => setForm(f => ({ ...f, motivo: e.target.value, otroMotivo: "" }))}
+                      className={`w-full appearance-none rounded-lg border px-4 py-2 pr-11 text-gray-800 focus:ring-[#0FAEBF] focus:border-[#0FAEBF] ${errors.motivo ? "border-red-500" : "border-gray-300"}`}
+                    >
+                      <option value="">Selecciona una opción</option>
+                      <option value="Consulta médica">Consulta médica</option>
+                      <option value="Solicitud de cita">Solicitud de cita</option>
+                      <option value="Resultados de laboratorio">Resultados de laboratorio</option>
+                      <option value="Asesoría anticonceptiva">Asesoría anticonceptiva</option>
+                      <option value="Interpretación de imágenes">Interpretación de imágenes</option>
+                      <option value="Procedimientos menores">Procedimientos menores</option>
+                      <option value="Asesoría médico-legal">Asesoría médico-legal</option>
+                      <option value="Atención domiciliaria">Atención domiciliaria</option>
+                      <option value="Otro">Otro</option>
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+                      size={18}
+                    />
+                  </div>
                   {errors.motivo && (
                     <span className="flex items-center text-red-600 text-sm font-semibold mt-1 animate-shake">
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12A9 9 0 113 12a9 9 0 0118 0z" /></svg>{errors.motivo}
@@ -868,11 +877,6 @@ function App() {
                   />
                   {errors.message && <span className="flex items-center text-red-600 text-sm font-semibold mt-1 animate-shake"><svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12A9 9 0 113 12a9 9 0 0118 0z" /></svg>{errors.message}</span>}
                 </div>
-                <div>
-                  <label htmlFor="file" className="block text-sm font-medium text-gray-700">Adjuntar imagen (JPG/PNG, máx. 5MB)</label>
-                  <input ref={fileInputRef} type="file" id="file" name="file" accept="image/jpeg,image/png" onChange={e => setForm(f => ({ ...f, file: e.target.files?.[0] || null }))} className={`w-full px-4 py-2 rounded-lg border ${errors.file ? "border-red-500" : "border-gray-300"} text-gray-800 focus:ring-[#0FAEBF] focus:border-[#0FAEBF]`} />
-                  {errors.file && <span className="text-red-500 text-xs animate-shake">{errors.file}</span>}
-                </div>
                 <div className="flex justify-center">
                   <ReCAPTCHA sitekey="6LcREa8rAAAAAAbobuz8FGo9BVKJznZjycCgOfNX" onChange={(v: string | null) => setRecaptcha(v)} />
                   {errors.recaptcha && <span className="text-red-500 text-xs animate-shake ml-2">{errors.recaptcha}</span>}
@@ -880,7 +884,7 @@ function App() {
                 <button type="submit" disabled={loading || blockTime > 0} className={`w-full bg-[#0FAEBF] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#32628C] transition duration-300 ${loading || blockTime > 0 ? "opacity-50 cursor-not-allowed" : ""}`}>{loading ? "Enviando..." : "Enviar Mensaje"}</button>
                 {blockTime > 0 && (
                   <div className="flex items-center justify-center mt-2">
-                    <span className="text-sm text-[#d97706] font-semibold bg-[#fffbe6] px-3 py-2 rounded shadow animate-pulse">
+                    <span className="text-sm text-[#d97706] font-semibold bg-[#fffbe6] px-3 py-2 rounded shadow animate-[pulse_4s_ease-in-out_infinite]">
                       Debes esperar {Math.floor(blockTime / 60000)} minuto(s) y {Math.floor((blockTime % 60000) / 1000)} segundo(s) para enviar otro mensaje.
                     </span>
                   </div>
@@ -969,7 +973,7 @@ function App() {
                   </li>
                   <li className="flex items-center text-base">
                     <Mail className="mr-2 h-5 w-5 text-[#0FAEBF]" />
-                    <a href="mailto:drgarces19022025@hotmail.com" className="hover:underline text-white">drgarces19022025@hotmail.com</a>
+                    <a href="mailto:garcescordobanilson@hotmail.com" className="hover:underline text-white">garcescordobanilson@hotmail.com</a>
                   </li>
                   {/* Nueva línea para la dirección */}
                   <li className="flex items-center text-base">
@@ -1013,7 +1017,7 @@ function App() {
                 <a href="https://m.facebook.com/61573190233989/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-4 py-2 bg-[#0FAEBF] text-white rounded-full shadow hover:bg-[#32628C] transition">
                   <Facebook className="h-5 w-5" /> Facebook
                 </a>
-                <a href="mailto:drgarces19022025@hotmail.com" className="flex items-center gap-2 px-4 py-2 bg-[#0FAEBF] text-white rounded-full shadow hover:bg-[#32628C] transition">
+                <a href="mailto:garcescordobanilson@hotmail.com" className="flex items-center gap-2 px-4 py-2 bg-[#0FAEBF] text-white rounded-full shadow hover:bg-[#32628C] transition">
                   <Mail className="h-5 w-5" /> Correo
                 </a>
               </div>
@@ -1022,7 +1026,7 @@ function App() {
           <div className="text-center mt-8 pt-8">
         <hr className="border-t border-white mb-6 w-full mx-auto" />
             <p className="text-m text-gray-200 font-normal">
-              &copy; 2025 Consultorio Médico - Dr. Garces. Todos los derechos reservados.<br />
+              &copy; 2026 Consultorio Médico - Dr. Garces. Todos los derechos reservados.<br />
               <span className="text-m">Elaborado por Diego Andrés Candamil Puerta</span>
             </p>
           </div>
@@ -1032,13 +1036,13 @@ function App() {
       {/* Floating WhatsApp Button */}
       <a
         href="https://wa.me/573217528622"
-        className="fixed bottom-4 right-4 bg-[#0FAEBF] text-white px-4 py-3 rounded-full flex items-center space-x-2 shadow-lg hover:bg-[#32628C] transition duration-300"
+        className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#0FAEBF] p-0 text-white shadow-lg transition duration-300 hover:bg-[#32628C] sm:h-auto sm:w-auto sm:space-x-2 sm:px-4 sm:py-3"
         target="_blank"
         rel="noopener noreferrer"
         data-aos="fade-down"
       >
         <FaWhatsapp className="h-6 w-6" />
-        <span>Contáctanos</span>
+        <span className="sr-only sm:not-sr-only">Contáctanos</span>
       </a>
     </div>
   );
