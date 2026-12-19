@@ -28,8 +28,18 @@ function CertificadoMiniatura({ src, alt, titulo }: { src: string; alt: string; 
 import ReCAPTCHA from "react-google-recaptcha";
 import emailjs from "emailjs-com";
 const EMAILJS_BLOCK_KEY = "emailjs_last_sent";
+const EMAILJS_BLOCK_DURATION_MS = 10 * 60 * 1000;
 const EMAILJS_HISTORY_KEY = "emailjs_history";
 const RECAPTCHA_SITE_KEY = "TU_CLAVE_PUBLICA_RECAPTCHA"; // Reemplaza por tu clave pública
+const getRemainingEmailBlockTime = () => {
+  const lastSent = localStorage.getItem(EMAILJS_BLOCK_KEY);
+  if (lastSent === null) return 0;
+
+  const lastSentAt = Number(lastSent);
+  if (!Number.isFinite(lastSentAt)) return 0;
+
+  return Math.max(0, EMAILJS_BLOCK_DURATION_MS - (Date.now() - lastSentAt));
+};
 import {
   Menu,
   Phone,
@@ -179,21 +189,22 @@ function App() {
     // Cargar historial de mensajes enviados
     const hist = localStorage.getItem(EMAILJS_HISTORY_KEY);
     if (hist) setHistory(JSON.parse(hist));
-    // Verificar bloqueo y actualizar en tiempo real
-    const updateBlockTime = () => {
-      const lastSent = localStorage.getItem(EMAILJS_BLOCK_KEY);
-      if (lastSent) {
-        const now = Date.now();
-        const remaining = 10 * 60 * 1000 - (now - parseInt(lastSent));
-        setBlockTime(remaining > 0 ? remaining : 0);
-      } else {
-        setBlockTime(0);
-      }
-    };
+    // Recalcular desde la marca de tiempo, también al volver a la pestaña.
+    const updateBlockTime = () => setBlockTime(getRemainingEmailBlockTime());
     updateBlockTime();
     const interval = setInterval(updateBlockTime, 1000);
+    window.addEventListener("focus", updateBlockTime);
+    window.addEventListener("pageshow", updateBlockTime);
+    window.addEventListener("storage", updateBlockTime);
+    document.addEventListener("visibilitychange", updateBlockTime);
     AOS.init({ duration: 2000 });
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("focus", updateBlockTime);
+      window.removeEventListener("pageshow", updateBlockTime);
+      window.removeEventListener("storage", updateBlockTime);
+      document.removeEventListener("visibilitychange", updateBlockTime);
+    };
   }, []);
 
   const toggleFaq = (index: number) => {
@@ -212,9 +223,9 @@ function App() {
             <div className="flex items-center min-w-0">
               <div className="bg-white p-0 rounded-full flex-shrink-0">
                 <img
-                  src="/Logo Nilson.png"
+                  src="/logo-portafolio.png"
                   alt="Logo Nilson"
-                  className="h-12 w-12"
+                  className="h-12 w-12 rounded-[30px]"
                 />
               </div>
               <div className="text-xl font-bold ml-2 truncate">Dr. Garces</div>
@@ -499,7 +510,7 @@ function App() {
                 {/* NUEVO Card Certificado Derecho Médico */}
                 <div
                   className="flex flex-col justify-center items-center rounded-xl shadow p-4 w-44 bg-gray-300 cursor-pointer hover:scale-105 transition"
-                  onClick={() => setCertModal({ src: "/diploma-derecho.png", alt: "Diploma Derecho Médico" })}
+                  onClick={() => setCertModal({ src: "/derechoMedico.png", alt: "Diploma Derecho Médico" })}
                 >
                   <img
                     src="/derechoMedico.png"
@@ -748,7 +759,7 @@ function App() {
                     );
                     const now = Date.now();
                     localStorage.setItem(EMAILJS_BLOCK_KEY, now.toString());
-                    setBlockTime(10 * 60 * 1000);
+                    setBlockTime(getRemainingEmailBlockTime());
                     // Guardar historial
                     const newHistory = [...history, { ...form, date: new Date().toLocaleString() }];
                     setHistory(newHistory);
