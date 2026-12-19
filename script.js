@@ -1,0 +1,403 @@
+/* ============================================================
+   Configuración global
+   ============================================================ */
+const CLAVE_BLOQUEO_EMAILJS = "emailjs_last_sent";
+const DURACION_BLOQUEO_EMAILJS_MS = 10 * 60 * 1000;
+const CLAVE_HISTORIAL_EMAILJS = "emailjs_history";
+
+const SERVICIO_EMAILJS = "service_gj2tgfs";
+const PLANTILLA_EMAILJS = "template_ehbtsbq";
+const CLAVE_PUBLICA_EMAILJS = "wHVGO1UQp2atbsA-f";
+
+/* ============================================================
+   Estado en memoria (equivalente a los useState de React)
+   ============================================================ */
+let formulario = {
+    nombre: "",
+    email: "",
+    telefono: "",
+    motivo: "",
+    otroMotivo: "",
+    tema: "",
+    mensaje: "",
+};
+let errores = {};
+let enviado = false;         // hasSubmitted
+let motivoTocado = false;    // motiveTouched
+let cargando = false;        // loading
+let tokenRecaptcha = null;   // recaptcha
+let tiempoBloqueo = 0;       // blockTime (ms)
+let historial = [];          // history
+
+/* ============================================================
+   Utilidades
+   ============================================================ */
+function obtenerTiempoBloqueoRestante() {
+    const ultimo = localStorage.getItem(CLAVE_BLOQUEO_EMAILJS);
+    if (ultimo === null) return 0;
+    const ultimoNum = Number(ultimo);
+    if (!Number.isFinite(ultimoNum)) return 0;
+    return Math.max(0, DURACION_BLOQUEO_EMAILJS_MS - (Date.now() - ultimoNum));
+}
+
+function escaparHtml(texto) {
+    return String(texto)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+/* ============================================================
+   Callbacks globales de reCAPTCHA
+   ============================================================ */
+window.onRecaptchaSuccess = function (token) {
+    tokenRecaptcha = token;
+    errores.recaptcha = null;
+    mostrarErrores(errores);
+};
+window.onRecaptchaExpired = function () {
+    tokenRecaptcha = null;
+};
+
+/* ============================================================
+   Validación
+   ============================================================ */
+function validarFormulario() {
+    const nuevosErrores = {};
+
+    if (formulario.nombre && formulario.nombre.length < 3)
+        nuevosErrores.nombre = "El nombre debe tener al menos 3 caracteres.";
+    if (formulario.nombre && formulario.nombre.length > 50)
+        nuevosErrores.nombre = "El nombre no debe superar 50 caracteres.";
+
+    if (formulario.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formulario.email))
+        nuevosErrores.email = "Correo electrónico inválido.";
+    if (formulario.email && formulario.email.length > 100)
+        nuevosErrores.email = "El correo no debe superar 100 caracteres.";
+
+    if (formulario.telefono && formulario.telefono.length < 7)
+        nuevosErrores.telefono = "Teléfono inválido.";
+    if (formulario.telefono && formulario.telefono.length > 15)
+        nuevosErrores.telefono = "El teléfono no debe superar 15 dígitos.";
+
+    if ((enviado || motivoTocado) && !formulario.motivo)
+        nuevosErrores.motivo = "Selecciona un motivo.";
+    if (formulario.motivo === "Otro" && !formulario.otroMotivo)
+        nuevosErrores.otroMotivo = "Especifica el motivo.";
+    if (formulario.otroMotivo && formulario.otroMotivo.length > 100)
+        nuevosErrores.otroMotivo = "El motivo no debe superar 100 caracteres.";
+
+    if (formulario.tema && formulario.tema.length < 3)
+        nuevosErrores.tema = "Tema demasiado corto.";
+    if (formulario.tema && formulario.tema.length > 100)
+        nuevosErrores.tema = "El tema no debe superar 100 caracteres.";
+
+    if (formulario.mensaje && formulario.mensaje.length < 10)
+        nuevosErrores.mensaje = "El mensaje debe tener al menos 10 caracteres.";
+    if (formulario.mensaje && formulario.mensaje.length > 500)
+        nuevosErrores.mensaje = "El mensaje no debe superar 500 caracteres.";
+
+    return nuevosErrores;
+}
+
+function mostrarErrores(nuevosErrores) {
+    // Limpiar todos los errores
+    $(".error-campo").removeClass("visible").text("");
+    $(".entrada").removeClass("error");
+
+    Object.keys(nuevosErrores).forEach(function (campo) {
+        const $error = $("#error-" + campo);
+        if ($error.length) {
+            $error.text(nuevosErrores[campo]).addClass("visible");
+        }
+        const $input = $('[name="' + campo + '"]');
+        if ($input.length) $input.addClass("error");
+    });
+}
+
+/* ============================================================
+   Refresco de estado
+   ============================================================ */
+function refrescarFormulario() {
+    errores = validarFormulario();
+    mostrarErrores(errores);
+}
+
+function refrescarBloqueo() {
+    tiempoBloqueo = obtenerTiempoBloqueoRestante();
+
+    const $boton = $("#boton-enviar");
+    const $aviso = $("#aviso-bloqueo");
+
+    if (tiempoBloqueo > 0) {
+        $boton.prop("disabled", true).addClass("opacity-50");
+        const minutos = Math.floor(tiempoBloqueo / 60000);
+        const segundos = Math.floor((tiempoBloqueo % 60000) / 1000);
+        $aviso
+            .show()
+            .html(
+                '<span>Debes esperar ' +
+                minutos +
+                " minuto(s) y " +
+                segundos +
+                " segundo(s) para enviar otro mensaje.</span>"
+            );
+    } else {
+        $boton.prop("disabled", cargando);
+        $aviso.hide().empty();
+    }
+}
+
+/* ============================================================
+   Historial
+   ============================================================ */
+function cargarHistorial() {
+    const guardado = localStorage.getItem(CLAVE_HISTORIAL_EMAILJS);
+    if (guardado) {
+        try {
+            historial = JSON.parse(guardado);
+        } catch (e) {
+            historial = [];
+        }
+    } else {
+        historial = [];
+    }
+}
+
+function renderizarHistorial() {
+    const $contenido = $("#contenido-historial");
+    if (historial.length === 0) {
+        $contenido.html('<p style="color:#4b5563;">No has enviado mensajes en esta sesión.</p>');
+        return;
+    }
+    let html = "<ul>";
+    historial.forEach(function (msg, i) {
+        html +=
+            "<li>" +
+            "<strong>Fecha:</strong> " + escaparHtml(msg.fecha || "") + "<br>" +
+            "<strong>Nombre:</strong> " + escaparHtml(msg.nombre || "") + "<br>" +
+            "<strong>Email:</strong> " + escaparHtml(msg.email || "") + "<br>" +
+            "<strong>Teléfono:</strong> " + escaparHtml(msg.telefono || "") + "<br>" +
+            "<strong>Motivo:</strong> " + escaparHtml(msg.motivo || "") + "<br>" +
+            "<strong>Tema:</strong> " + escaparHtml(msg.tema || "") + "<br>" +
+            "<strong>Mensaje:</strong> " + escaparHtml(msg.mensaje || "") +
+            "</li>";
+    });
+    html += "</ul>";
+    $contenido.html(html);
+}
+
+/* ============================================================
+   Envío del formulario
+   ============================================================ */
+function enviarFormulario() {
+    if (tiempoBloqueo > 0) {
+        alert(
+            "Ya enviaste un mensaje. Espera " +
+            Math.ceil(tiempoBloqueo / 60000) +
+            " minuto(s)."
+        );
+        return;
+    }
+
+    enviado = true;
+
+    // Validación completa
+    const nuevosErrores = {};
+    if (!formulario.nombre || formulario.nombre.length < 3)
+        nuevosErrores.nombre = "El nombre debe tener al menos 3 caracteres.";
+    if (!formulario.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(formulario.email))
+        nuevosErrores.email = "Correo electrónico inválido.";
+    if (!formulario.telefono || formulario.telefono.length < 7)
+        nuevosErrores.telefono = "Teléfono inválido.";
+    if (!formulario.motivo) nuevosErrores.motivo = "Selecciona un motivo.";
+    if (formulario.motivo === "Otro" && !formulario.otroMotivo)
+        nuevosErrores.otroMotivo = "Especifica el motivo.";
+    if (!formulario.tema || formulario.tema.length < 3)
+        nuevosErrores.tema = "Tema demasiado corto.";
+    if (!formulario.mensaje || formulario.mensaje.length < 10)
+        nuevosErrores.mensaje = "El mensaje debe tener al menos 10 caracteres.";
+    if (!tokenRecaptcha) nuevosErrores.recaptcha = "Completa el reCAPTCHA.";
+
+    errores = nuevosErrores;
+    mostrarErrores(errores);
+
+    if (Object.keys(nuevosErrores).length > 0) return;
+
+    cargando = true;
+    $("#boton-enviar").text("Enviando...").prop("disabled", true);
+
+    const parametros = {
+        name: formulario.nombre,
+        email: formulario.email,
+        phone: formulario.telefono,
+        motivo: formulario.motivo === "Otro" ? formulario.otroMotivo : formulario.motivo,
+        subject: formulario.tema,
+        message: formulario.mensaje,
+        date: new Date().toLocaleString(),
+    };
+
+    emailjs
+        .send(SERVICIO_EMAILJS, PLANTILLA_EMAILJS, parametros, {
+            publicKey: CLAVE_PUBLICA_EMAILJS,
+        })
+        .then(function () {
+            const ahora = Date.now();
+            localStorage.setItem(CLAVE_BLOQUEO_EMAILJS, ahora.toString());
+
+            // Guardar en historial
+            const nuevoHistorial = historial.concat([
+                Object.assign({}, formulario, { fecha: new Date().toLocaleString() }),
+            ]);
+            historial = nuevoHistorial;
+            localStorage.setItem(CLAVE_HISTORIAL_EMAILJS, JSON.stringify(historial));
+
+            alert(
+                "¡Tu mensaje fue enviado correctamente! Puedes enviar otro mensaje en 10 minutos."
+            );
+
+            // Reset form
+            formulario = {
+                nombre: "",
+                email: "",
+                telefono: "",
+                motivo: "",
+                otroMotivo: "",
+                tema: "",
+                mensaje: "",
+            };
+            $("#formulario-contacto")[0].reset();
+            enviado = false;
+            motivoTocado = false;
+            tokenRecaptcha = null;
+            if (window.grecaptcha) {
+                try { grecaptcha.reset(); } catch (e) { }
+            }
+            mostrarErrores({});
+            $("#grupo-otro-motivo").removeClass("visible");
+        })
+        .catch(function () {
+            alert(
+                "Hubo un error al enviar el mensaje. Por favor intenta de nuevo más tarde."
+            );
+        })
+        .finally(function () {
+            cargando = false;
+            $("#boton-enviar").text("Enviar Mensaje").prop("disabled", false);
+            refrescarBloqueo();
+        });
+}
+
+/* ============================================================
+   Inicialización
+   ============================================================ */
+$(document).ready(function () {
+    /* ---- AOS ---- */
+    if (window.AOS) AOS.init({ duration: 2000 });
+
+    /* ---- Inicializar EmailJS ---- */
+    if (window.emailjs) emailjs.init({ publicKey: CLAVE_PUBLICA_EMAILJS });
+
+    /* ---- Menú móvil ---- */
+    $("#boton-menu").on("click", function () {
+        $("#menu-principal").toggleClass("abierto");
+    });
+
+    /* ---- Flip cards de servicios ---- */
+    $(".tarjeta-volteable").on("click keydown", function (e) {
+        if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+        if (e.type === "keydown") e.preventDefault();
+
+        const $tarjeta = $(this);
+        const yaVolteada = $tarjeta.hasClass("volteada");
+        $(".tarjeta-volteable").removeClass("volteada");
+        if (!yaVolteada) $tarjeta.addClass("volteada");
+    });
+
+    /* ---- Modal de certificados ---- */
+    $("[data-certificado]").on("click", function () {
+        const src = $(this).data("src");
+        const alt = $(this).data("alt");
+        $("#imagen-modal-certificado").attr("src", src).attr("alt", alt);
+        $("#modal-certificado").show();
+    });
+    $("#modal-certificado").on("click", function () {
+        $(this).hide();
+    });
+
+    /* ---- FAQ acordeón ---- */
+    $(".faq-pregunta").on("click", function () {
+        const $item = $(this).closest(".faq-item");
+        const yaAbierto = $item.hasClass("abierto");
+        $(".faq-item").removeClass("abierto");
+        if (!yaAbierto) $item.addClass("abierto");
+    });
+
+    /* ---- Formulario: estado inicial ---- */
+    cargarHistorial();
+    refrescarBloqueo();
+    const intervalo = setInterval(refrescarBloqueo, 1000);
+
+    // Si el usuario cambia de pestaña / vuelve
+    $(window).on("focus pageshow", refrescarBloqueo);
+    window.addEventListener("storage", refrescarBloqueo);
+    document.addEventListener("visibilitychange", refrescarBloqueo);
+
+    /* ---- Formulario: listeners ---- */
+    $("#formulario-contacto")
+        .find("input, select, textarea")
+        .on("input change", function () {
+            const $campo = $(this);
+            const nombre = $campo.attr("name");
+
+            if (nombre === "telefono") {
+                // Filtrar sólo dígitos
+                const soloDigitos = $campo.val().replace(/[^0-9]/g, "");
+                $campo.val(soloDigitos);
+                formulario.telefono = soloDigitos;
+            } else {
+                formulario[nombre] = $campo.val();
+            }
+
+            if (nombre === "motivo") {
+                if (formulario.motivo === "Otro") {
+                    $("#grupo-otro-motivo").addClass("visible");
+                } else {
+                    $("#grupo-otro-motivo").removeClass("visible");
+                    formulario.otroMotivo = "";
+                    $("#otroMotivo").val("");
+                }
+            }
+
+            refrescarFormulario();
+        });
+
+    $("#motivo").on("blur", function () {
+        motivoTocado = true;
+        refrescarFormulario();
+    });
+
+    $("#formulario-contacto").on("submit", function (e) {
+        e.preventDefault();
+        enviarFormulario();
+    });
+
+    /* ---- Modal de historial ---- */
+    $("#boton-historial").on("click", function () {
+        renderizarHistorial();
+        $("#modal-historial").show();
+    });
+    $("#cerrar-historial").on("click", function () {
+        $("#modal-historial").hide();
+    });
+    $("#modal-historial").on("click", function (e) {
+        if (e.target === this) $(this).hide();
+    });
+
+    /* ---- Limpieza ---- */
+    $(window).on("unload", function () {
+        clearInterval(intervalo);
+    });
+});

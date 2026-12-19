@@ -1,39 +1,663 @@
 <!doctype html>
-<html lang="en">
-  <head>
+<html lang="es">
+
+<head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="public/favicon/favicon.ico?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="public/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="public/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="public/favicon/apple-touch-icon.png">
+    <link rel="manifest" href="public/favicon/site.webmanifest">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dr. Garces | Consultorio Médico</title>
-    <meta name="description" content="Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.">
-  
+    <meta name="description"
+        content="Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.">
+
     <meta property="og:title" content="Dr. Garces | Consultorio Médico">
     <meta property="og:site_name" content="Dr. Garces | Consultorio Médico">
-    <meta property="og:description" content="Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.">
+    <meta property="og:description"
+        content="Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.">
     <meta property="og:url" content="https://consultoriomedicodoctorgarces.com">
     <meta property="og:type" content="website">
 
     <link rel="canonical" href="https://consultoriomedicodoctorgarces.com/">
-    
+
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": "Dr. Garces | Consultorio Médico",
-      "description": "Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.",
-      "url": "https://consultoriomedicodoctorgarces.com"
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Dr. Garces | Consultorio Médico",
-      "description": "Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.",
-      "url": "https://consultoriomedicodoctorgarces.com/"
-    }
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Dr. Garces | Consultorio Médico",
+        "description": "Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.",
+        "url": "https://consultoriomedicodoctorgarces.com"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Dr. Garces | Consultorio Médico",
+        "description": "Brindamos atención médica integral y de calidad, con ética, profesionalismo y compromiso con la salud de nuestros pacientes.",
+        "url": "https://consultoriomedicodoctorgarces.com/"
+      }
+    ]
     </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ====================== NAVEGACIÓN ====================== -->
+    <nav id="navegacion" class="navegacion" data-aos="fade-right">
+        <div class="contenedor">
+            <div class="navegacion-fila">
+                <div class="navegacion-marca">
+                    <div class="logo-contenedor">
+                        <img src="public/img/logo-consultorio-medico.png" alt="Logo Nilson" class="logo-img" />
+                    </div>
+                    <div class="logo-texto">Dr. Garces</div>
+                </div>
+
+                <button id="boton-menu" class="boton-menu" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div id="menu-principal" class="menu-principal">
+                    <ul class="menu-lista">
+                        <li><a href="#inicio" class="menu-enlace">Inicio</a></li>
+                        <li><a href="#sobre-nosotros" class="menu-enlace">Sobre Nosotros</a></li>
+                        <li><a href="#conocenos" class="menu-enlace">Conócenos</a></li>
+                        <li><a href="#servicios" class="menu-enlace">Servicios</a></li>
+                        <li><a href="#como-funciona" class="menu-enlace">Cómo Funciona</a></li>
+                        <li><a href="#faq" class="menu-enlace">FAQ</a></li>
+                        <li><a href="#escribenos" class="menu-enlace">Escríbenos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====================== HERO ====================== -->
+    <section id="inicio" class="hero" data-aos="zoom-out-down">
+        <div class="contenedor hero-contenido">
+            <div class="hero-fila">
+                <div class="hero-texto">
+                    <h1 class="hero-titulo">Dr. Garces | Consultorio Médico</h1>
+                    <p class="hero-lema">Servimos con Dignidad y Honestidad.</p>
+                    <a href="https://wa.me/573217528622" class="boton-cta" target="_blank" rel="noopener noreferrer">
+                        Agendar Cita
+                    </a>
+                </div>
+                <div class="hero-imagen">
+                    <img src="public/img/dr-nilson-garces.jpeg" alt="Doctor Nelson en su consultorio"
+                        class="imagen-redondeada-sombra" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SOBRE NOSOTROS ====================== -->
+    <section id="sobre-nosotros" class="seccion-nosotros" data-aos="fade-right">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Sobre Nosotros</h2>
+
+            <div class="bloque-descripcion">
+                <h3 class="subtitulo">Descripción</h3>
+                <p class="parrafo">
+                    Brindamos atención médica domiciliaria en Medellín, Colombia. Nuestro servicio está 100% enfocado en
+                    llevar la consulta y el cuidado profesional directamente a tu hogar, con especialidades como
+                    consultas generales, asesorías anticonceptivas, manejo de infecciones de transmisión sexual y
+                    procedimientos menores. Nos comprometemos a ofrecer diagnósticos precisos, tratamientos efectivos y
+                    un trato humano y profesional, sin que tengas que desplazarte. Agenda tu cita fácilmente y prioriza
+                    tu salud desde la comodidad de tu casa
+                </p>
+            </div>
+
+            <div class="grid-dos-columnas">
+                <div>
+                    <h3 class="subtitulo">Misión</h3>
+                    <p class="parrafo">
+                        Brindar atención médica integral y de calidad, basada en la ética, el profesionalismo y el
+                        compromiso con la salud de nuestros pacientes. Nos enfocamos en ofrecer diagnósticos precisos,
+                        tratamientos efectivos y un trato humano y cercano, asegurando el bienestar y la confianza de
+                        quienes nos eligen para su cuidado.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="subtitulo">Visión</h3>
+                    <p class="parrafo">
+                        Ser un consultorio médico reconocido por su excelencia en la atención, innovación en
+                        tratamientos y compromiso con la salud de nuestros pacientes. Buscamos consolidarnos como un
+                        referente en el sector, ofreciendo un servicio que combine tecnología, calidez humana y un
+                        enfoque integral en el cuidado de la salud.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== BIOGRAFÍA (full-width) ====================== -->
+    <section id="biografia" class="seccion-biografia" data-aos="fade-up">
+        <div class="biografia-interior">
+            <h2 class="titulo-seccion titulo-cyan">Biografía</h2>
+
+            <div class="grid-dos-columnas">
+                <div class="biografia-imagen">
+                    <img src="public/img/dr-nilson-garces.jpeg" alt="Doctor Nilson Jesús Garces Córdoba"
+                        class="foto-biografia" />
+                </div>
+                <div class="biografia-texto">
+                    <p class="parrafo-grande"><strong>Nilson Jesús Garces Córdoba</strong></p>
+                    <p class="lista-estudios">
+                        Médico comprometido con el bienestar de sus pacientes, ofreciendo un enfoque integral que
+                        combina ciencia, ética y empatía. Con una sólida formación y experiencia en el campo de la
+                        medicina, su objetivo es brindar diagnósticos precisos y tratamientos efectivos, asegurando
+                        siempre un trato humano y cercano. Su vocación por la salud lo impulsa a mantenerse en constante
+                        actualización para ofrecer la mejor atención posible.
+                    </p>
+                    <p class="parrafo-grande"><strong>Estudios:</strong></p>
+                    <ul class="lista-estudios">
+                        <li>Médico General - Universidad del Sinú</li>
+                        <li>Especialista en Gerencia de la calidad y Auditor en salud - Universidad Cooperativa de
+                            Colombia</li>
+                        <li>Especialista en Derecho Médico - Universidad Cooperativa de Colombia</li>
+                        <li>Educación continúa en Medicina Estética Facial y Corporal- Escuela Dr. Amin Ariza</li>
+                        <li>Educación continúa en dérmatología - MediAcademiBogota</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="separador-cyan" />
+
+            <h3 class="titulo-certificados">Contamos con los siguientes certificados:</h3>
+
+            <div class="contenedor-certificados">
+                <div class="tarjeta-certificado" data-certificado data-src="public/img/certificados/rethus.png" data-alt="Certificado RETUS">
+                    <img src="public/img/certificados/rethus.png" alt="Certificado RETUS" class="certificado-mini" />
+                    <h3 class="certificado-titulo">Registro en el Rethus</h3>
+                </div>
+
+                <div class="tarjeta-certificado" data-certificado data-src="public/img/certificados/etica-profesional.png"
+                    data-alt="Certificado de ética profesional">
+                    <img src="public/img/certificados/etica-profesional.png" alt="Certificado de ética profesional" class="certificado-mini" />
+                    <h3 class="certificado-titulo">Certificado de ética profesional</h3>
+                </div>
+
+                <div class="tarjeta-certificado" data-certificado data-src="public/img/certificados/derecho-medico.png"
+                    data-alt="Diploma Derecho Médico">
+                    <img src="public/img/certificados/derecho-medico.png" alt="Diploma Derecho Médico" class="certificado-mini" />
+                    <h3 class="certificado-titulo">Diploma Derecho Médico</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== ZONAS DE COBERTURA ====================== -->
+    <section class="seccion-zonas" data-aos="fade-up">
+        <div class="contenedor">
+            <div class="zonas-panel">
+                <h3 class="zonas-titulo"><span>🗺️</span> Zonas de Cobertura</h3>
+                <p class="zonas-descripcion">
+                    El servicio médico domiciliario está disponible en las siguientes áreas metropolitanas:
+                </p>
+                <div class="zonas-lista">
+                    <div class="zona-tarjeta">
+                        <span class="zona-emoji">🏙️</span>
+                        <span class="zona-nombre">Medellín</span>
+                        <span class="zona-detalle">Cobertura total</span>
+                    </div>
+                    <div class="zona-tarjeta">
+                        <span class="zona-emoji">🏘️</span>
+                        <span class="zona-nombre">Itagüí</span>
+                        <span class="zona-detalle">Zona urbana</span>
+                    </div>
+                    <div class="zona-tarjeta">
+                        <span class="zona-emoji">🌳</span>
+                        <span class="zona-nombre">Envigado</span>
+                        <span class="zona-detalle">Barrios Principales</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== SERVICIOS ====================== -->
+    <section id="servicios" class="seccion-servicios" data-aos="zoom-out-left">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Nuestros Servicios</h2>
+
+            <div class="grid-servicios">
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Consulta médica general</h3>
+                            <img src="public/img/servicios/consulta-general.png" alt="Consulta médica general" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Consulta médica general</h3>
+                            <p class="servicio-descripcion">Brindamos atención integral y personalizada para niños,
+                                adolescentes y adultos, enfocándonos en la prevención, diagnóstico y tratamiento de
+                                enfermedades comunes. Nuestro objetivo es garantizar tu bienestar y ofrecerte soluciones
+                                médicas confiables y profesionales.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Asesoría anticonceptiva</h3>
+                            <img src="public/img/servicios/asesoria-anticonceptiva.png" alt="Asesoría anticonceptiva" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Asesoría anticonceptiva</h3>
+                            <p class="servicio-descripcion">Recibe orientación profesional y personalizada sobre métodos
+                                anticonceptivos, adaptada a tus necesidades y estilo de vida. Te ayudamos a tomar
+                                decisiones informadas para tu salud sexual y reproductiva, con total confidencialidad y
+                                respeto.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Manejo de infecciones de transmisión sexual</h3>
+                            <img src="public/img/servicios/manejo-its.png" alt="Manejo de ITS" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Manejo de infecciones de transmisión
+                                sexual</h3>
+                            <p class="servicio-descripcion">Diagnóstico, tratamiento y educación sobre infecciones de
+                                transmisión sexual (ITS), promoviendo una salud sexual segura y responsable. Te
+                                acompañamos en todo el proceso, resolviendo tus dudas y brindando el mejor cuidado
+                                médico.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Lectura de resultados de laboratorio</h3>
+                            <img src="public/img/servicios/resultados-laboratorio.png" alt="Lectura de resultados de laboratorio" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Lectura de resultados de laboratorio</h3>
+                            <p class="servicio-descripcion">Interpretación médica detallada de pruebas como hemogramas,
+                                uroanálisis, glicemia, creatinina y estudios hormonales. Te explicamos tus resultados de
+                                manera clara y te orientamos sobre los pasos a seguir para tu salud.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Interpretación de imágenes diagnósticas</h3>
+                            <img src="public/img/servicios/interpretacion-imagenes.png" alt="Interpretación de imágenes diagnósticas" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Interpretación de imágenes diagnósticas
+                            </h3>
+                            <p class="servicio-descripcion">Evaluamos radiografías, ecografías, tomografías, resonancias
+                                magnéticas y electrocardiogramas para ofrecerte un diagnóstico preciso y profesional. Te
+                                ayudamos a comprender tus estudios y a tomar decisiones informadas sobre tu tratamiento.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Procedimientos menores</h3>
+                            <img src="public/img/servicios/procedimientos-menores.png" alt="Procedimientos menores" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Procedimientos menores</h3>
+                            <p class="servicio-descripcion">Realizamos procedimientos médicos básicos como inyectología,
+                                lavado de oídos, manejo de uñas encarnadas, cauterización de verrugas y retiro de
+                                implantes anticonceptivos, con profesionalismo y seguridad, priorizando tu comodidad y
+                                bienestar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Asesorías médico-legales</h3>
+                            <img src="public/img/servicios/asesoria-medico-legal.png" alt="Asesorías médico-legales" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Asesorías médico-legales</h3>
+                            <p class="servicio-descripcion">Brindamos acompañamiento y asesoría en trámites
+                                médico-legales, como derechos de petición y tutelas, garantizando el respeto por tus
+                                derechos y el acceso a la salud. Te orientamos en cada paso del proceso legal
+                                relacionado con tu atención médica.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarjeta-volteable" tabindex="0">
+                    <div class="tarjeta-volteable-inner">
+                        <div class="tarjeta-frente">
+                            <h3 class="servicio-titulo">Atención médica domiciliaria</h3>
+                            <img src="public/img/servicios/atencion-domiciliaria.png" alt="Atención médica domiciliaria" class="servicio-imagen" />
+                            <span class="servicio-ver">Ver detalles</span>
+                        </div>
+                        <div class="tarjeta-atras">
+                            <h3 class="servicio-titulo servicio-titulo-atras">Atención médica domiciliaria</h3>
+                            <p class="servicio-descripcion">Servicio médico profesional en la comodidad de tu hogar,
+                                ideal para pacientes con movilidad reducida o que prefieren evitar desplazamientos.
+                                Incluye consultas, seguimiento y tratamientos básicos, siempre con atención humana y
+                                personalizada.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== CÓMO FUNCIONA ====================== -->
+    <section id="como-funciona" class="seccion-como-funciona" data-aos="flip-right">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Cómo Funciona</h2>
+
+            <div class="grid-tres-pasos">
+                <div class="paso">
+                    <div class="paso-emoji">📝</div>
+                    <h3 class="paso-titulo">Paso 1</h3>
+                    <p class="parrafo">Oprima el botón de "Agendar cita", luego en WhatsApp llene sus datos y su fecha
+                        deseada.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-emoji">📩</div>
+                    <h3 class="paso-titulo">Paso 2</h3>
+                    <p class="parrafo">Recibirá un mensaje por WhatsApp de confirmación o modificación de su cita.</p>
+                </div>
+                <div class="paso">
+                    <div class="paso-emoji">📅</div>
+                    <h3 class="paso-titulo">Paso 3</h3>
+                    <p class="parrafo">Asista a su consulta en la fecha y hora indicadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== ESCRÍBENOS ====================== -->
+    <section id="escribenos" class="seccion-escribenos" data-aos="fade-up">
+        <div class="contenedor">
+            <h2 class="titulo-seccion titulo-grande">Escríbenos</h2>
+
+            <div class="grid-escribenos">
+
+                <!-- Texto izquierda -->
+                <div class="escribenos-texto">
+                    <h3 class="subtitulo subtitulo-centrado">Escríbenos un mensaje</h3>
+                    <p class="parrafo">
+                        Estamos aquí para ayudarte. La atención se maneja principalmente por WhatsApp, pero si prefieres
+                        contactarnos por otro medio o tienes dudas sobre nuestros servicios, puedes escribirnos a través
+                        del siguiente formulario. ¡Nos pondremos en contacto contigo lo antes posible!
+                    </p>
+                    <div class="escribenos-imagen">
+                        <img src="public/img/ilustracion-formulario-contacto.png" alt="Decorativo" class="imagen-formulario" />
+                    </div>
+                    <div class="escribenos-cta">
+                        <a href="https://wa.me/573217528622" class="boton-whatsapp" target="_blank"
+                            rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp"></i>
+                            Contáctanos por WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulario derecha -->
+                <div class="escribenos-formulario">
+                    <h3 class="subtitulo-formulario">Formulario</h3>
+
+                    <form id="formulario-contacto" class="formulario" novalidate>
+
+                        <div class="campo">
+                            <label for="nombre" class="etiqueta">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" maxlength="50" class="entrada" />
+                            <span class="error-campo" id="error-nombre"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email" class="etiqueta">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" maxlength="100" class="entrada" />
+                            <span class="error-campo" id="error-email"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefono" class="etiqueta">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" inputmode="numeric" pattern="[0-9]*"
+                                maxlength="15" class="entrada" />
+                            <span class="error-campo" id="error-telefono"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="motivo" class="etiqueta">Motivo de contacto</label>
+                            <div class="select-envoltorio">
+                                <select id="motivo" name="motivo" class="entrada select-entrada">
+                                    <option value="">Selecciona una opción</option>
+                                    <option value="Consulta médica">Consulta médica</option>
+                                    <option value="Solicitud de cita">Solicitud de cita</option>
+                                    <option value="Resultados de laboratorio">Resultados de laboratorio</option>
+                                    <option value="Asesoría anticonceptiva">Asesoría anticonceptiva</option>
+                                    <option value="Interpretación de imágenes">Interpretación de imágenes</option>
+                                    <option value="Procedimientos menores">Procedimientos menores</option>
+                                    <option value="Asesoría médico-legal">Asesoría médico-legal</option>
+                                    <option value="Atención domiciliaria">Atención domiciliaria</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-icono"></i>
+                            </div>
+                            <span class="error-campo" id="error-motivo"></span>
+
+                            <div id="grupo-otro-motivo" class="campo-otro-motivo">
+                                <input type="text" id="otroMotivo" name="otroMotivo" placeholder="Especifica el motivo"
+                                    maxlength="100" class="entrada" />
+                                <span class="error-campo" id="error-otroMotivo"></span>
+                            </div>
+                        </div>
+
+                        <div class="campo">
+                            <label for="tema" class="etiqueta">Tema a tratar</label>
+                            <input type="text" id="tema" name="tema" maxlength="100" class="entrada" />
+                            <span class="error-campo" id="error-tema"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="mensaje" class="etiqueta">Mensaje o descripción</label>
+                            <textarea id="mensaje" name="mensaje" maxlength="500" rows="4" class="entrada"></textarea>
+                            <span class="error-campo" id="error-mensaje"></span>
+                        </div>
+
+                        <div class="captcha-contenedor">
+                            <div class="g-recaptcha" data-sitekey="6LcREa8rAAAAAAbobuz8FGo9BVKJznZjycCgOfNX"
+                                data-callback="onRecaptchaSuccess" data-expired-callback="onRecaptchaExpired"></div>
+                            <span class="error-campo" id="error-recaptcha"></span>
+                        </div>
+
+                        <button type="submit" id="boton-enviar" class="boton-enviar">Enviar Mensaje</button>
+
+                        <div id="aviso-bloqueo" class="aviso-bloqueo" style="display:none;"></div>
+
+                        <div class="fila-historial">
+                            <button type="button" id="boton-historial" class="boton-historial">
+                                Ver historial de mensajes enviados
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== FAQ ====================== -->
+    <section id="faq" class="seccion-faq" data-aos="fade-left">
+        <div class="contenedor">
+            <h2 class="titulo-seccion">Preguntas Frecuentes</h2>
+
+            <div class="faq-lista">
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">⏳</span> ¿Cuánto dura la
+                            consulta?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">La consulta tiene una duración aproximada de 30-45 minutos.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">🚑</span> ¿Se atienden
+                            emergencias?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">No, el consultorio ofrece citas programadas. En caso de emergencia,
+                        diríjase a un centro hospitalario.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">💳</span> ¿Cómo puedo pagar la
+                            consulta?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">El pago se realiza directamente en efectivo, con el médico en el
+                        consultorio o por transferencia bancaria por medio de NEQUI o Bancolombia.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">📅</span> ¿Puedo cancelar o
+                            reprogramar mi cita?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">Sí, puedes cancelar o reprogramar tu cita con al menos 24 horas de
+                        anticipación. De lo contrario, se cobrará el valor de la consulta.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">📋</span> ¿Qué debo llevar a la
+                            consulta?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">Es importante llevar tu documento de identidad, carné de EPS, exámenes
+                        médicos recientes y la historia clínica de tratamientos previos.</div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-pregunta">
+                        <span class="faq-pregunta-texto"><span class="faq-icono-emoji">📍</span> ¿Dónde está ubicado el
+                            consultorio?</span>
+                        <i class="fas fa-chevron-down faq-icono"></i>
+                    </button>
+                    <div class="faq-respuesta">Actualmente el servicio se manera 100% de manera domiciliaria, no
+                        necesitas transportarte a un punto físico, nosotros vamos directamente a atenderte en la
+                        comodidad de tu hogar.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====================== FOOTER ====================== -->
+    <footer class="pie">
+        <div class="pie-contenido">
+            <div class="pie-columnas">
+
+                <div class="pie-columna">
+                    <h3 class="pie-titulo">Contacto</h3>
+                    <ul class="pie-lista">
+                        <li><i class="fas fa-phone pie-icono"></i><a href="https://wa.me/573217528622" target="_blank"
+                                rel="noopener noreferrer">+57 321 752 8622</a></li>
+                        <li><i class="fas fa-envelope pie-icono"></i><a
+                                href="mailto:garcescordobanilson@hotmail.com">garcescordobanilson@hotmail.com</a></li>
+                        <li><i class="fas fa-map-marker-alt pie-icono"></i><a
+                                href="https://maps.google.com/?q=Avenida+33+%2357-29,+Barrio+Niquía" target="_blank"
+                                rel="noopener noreferrer">Avenida 33 #57-29, Barrio Niquía</a></li>
+                    </ul>
+
+                    <h4 class="pie-subtitulo">Horarios</h4>
+                    <ul class="pie-lista">
+                        <li><i class="fas fa-clock pie-icono"></i><span>Lun-Vie: 4:30 PM - 9:00 PM</span></li>
+                        <li><i class="fas fa-clock pie-icono"></i><span>Sábado: 8:00 AM - 6:00 PM</span></li>
+                        <li><i class="fas fa-clock pie-icono"></i><span>Domingo: 9:00 AM - 6:00 PM</span></li>
+                    </ul>
+                </div>
+
+                <div class="pie-columna">
+                    <h3 class="pie-titulo">Síguenos</h3>
+                    <div class="pie-redes">
+                        <a href="https://www.instagram.com/consultoriomedicodrgarces/" target="_blank"
+                            rel="noopener noreferrer" class="boton-red">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://m.facebook.com/61573190233989/" target="_blank" rel="noopener noreferrer"
+                            class="boton-red">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="mailto:garcescordobanilson@hotmail.com" class="boton-red">
+                            <i class="fas fa-envelope"></i> Correo
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pie-legal">
+                <hr class="pie-separador" />
+                <p class="pie-copy">
+                    &copy; 2026 Consultorio Médico - Dr. Garces. Todos los derechos reservados.<br />
+                    <span>Elaborado por Diego Andrés Candamil Puerta</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====================== BOTÓN WHATSAPP FLOTANTE ====================== -->
+    <a href="https://wa.me/573217528622" class="whatsapp-flotante" target="_blank" rel="noopener noreferrer"
+        data-aos="fade-down">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-texto">Contáctanos</span>
+    </a>
+
+    <!-- ====================== MODAL CERTIFICADO ====================== -->
+    <div id="modal-certificado" class="modal-fondo" style="display:none;">
+        <img id="imagen-modal-certificado" alt="" class="modal-imagen" />
+    </div>
+
+    <!-- ====================== MODAL HISTORIAL ====================== -->
+    <div id="modal-historial" class="modal-fondo" style="display:none;">
+        <div class="modal-contenido">
+            <button id="cerrar-historial" class="modal-cerrar" aria-label="Cerrar">✕</button>
+            <h4 class="modal-titulo">Historial de mensajes enviados</h4>
+            <div id="contenido-historial" class="modal-cuerpo"></div>
+        </div>
+    </div>
+
+    <!-- ====================== SCRIPTS ====================== -->
+    <script src="jquery.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="script.js"></script>
+</body>
+
 </html>
