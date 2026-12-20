@@ -320,7 +320,14 @@ $(document).ready(function () {
     $("[data-certificado]").on("click", function () {
         const src = $(this).data("src");
         const alt = $(this).data("alt");
-        $("#imagen-modal-certificado").attr("src", src).attr("alt", alt);
+        const orientacion = $(this).hasClass("certificado-vertical")
+            ? "certificado-vertical"
+            : "certificado-horizontal";
+        $("#imagen-modal-certificado")
+            .attr("src", src)
+            .attr("alt", alt)
+            .removeClass("certificado-vertical certificado-horizontal")
+            .addClass(orientacion);
         $("#modal-certificado").show();
     });
     $("#modal-certificado").on("click", function () {
