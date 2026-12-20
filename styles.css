@@ -459,22 +459,19 @@ button {
     margin: 8px 0 0 0;
 }
 
-/* ============ ZONAS ============ */
-.seccion-zonas {
+/* ============ CONÓCENOS ============ */
+.seccion-conocenos {
     padding: 64px 0;
 }
 
-.zonas-panel {
+.conocenos-panel {
     background: linear-gradient(to right, #0FAEBF, #32628C);
     border-radius: 16px;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1);
     padding: 40px 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }
 
-.zonas-titulo {
+.conocenos-titulo {
     font-size: 30px;
     font-weight: 700;
     color: #fff;
@@ -483,62 +480,157 @@ button {
     letter-spacing: 0.025em;
 }
 
-.zonas-titulo span {
-    margin-right: 8px;
-}
-
-.zonas-descripcion {
+.conocenos-descripcion {
     color: rgba(255, 255, 255, .9);
     text-align: center;
     font-size: 18px;
     margin: 0 0 32px 0;
 }
 
-.zonas-lista {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    width: 100%;
-    justify-content: center;
-    align-items: center;
+.conocenos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
 }
 
-.zona-tarjeta {
-    background-color: rgba(255, 255, 255, .9);
+.conocenos-carrusel,
+.conocenos-mapa {
+    min-width: 0;
+}
+
+.conocenos-carrusel {
+    position: relative;
+}
+
+.carrusel-viewport {
+    overflow: hidden;
     border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1);
-    padding: 24px 32px;
-    width: 256px;
+    box-shadow: 0 8px 20px rgba(2, 62, 115, .18);
+}
+
+.carrusel-trayecto {
+    display: flex;
+    transition: transform .45s ease;
+}
+
+.carrusel-slide {
+    flex: 0 0 100%;
+    aspect-ratio: 4 / 3;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #164555;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, .96), rgba(184, 250, 255, .92)),
+        #fff;
 }
 
-.zona-emoji {
-    font-size: 36px;
-    margin-bottom: 8px;
-}
-
-.zona-nombre {
-    font-size: 20px;
+.carrusel-slide span {
+    font-size: 24px;
     font-weight: 700;
-    color: #023E73;
 }
 
-.zona-detalle {
-    font-size: 14px;
+.carrusel-slide small {
+    font-size: 16px;
     color: #32628C;
-    margin-top: 8px;
+}
+
+.carrusel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(2, 62, 115, .88);
+    color: #fff;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.carrusel-anterior {
+    left: 12px;
+}
+
+.carrusel-siguiente {
+    right: 12px;
+}
+
+.carrusel-indicadores {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.carrusel-indicador {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .55);
+    cursor: pointer;
+}
+
+.carrusel-indicador.activo {
+    background: #b8faff;
+}
+
+.conocenos-mapa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.conocenos-mapa iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(2, 62, 115, .18);
+}
+
+.boton-como-llegar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: #fff;
+    color: #023E73;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+}
+
+.boton-como-llegar:hover {
+    background: #b8faff;
 }
 
 @media (min-width: 768px) {
-    .zonas-panel {
+    .conocenos-panel {
         padding: 40px 64px;
     }
 
-    .zonas-lista {
-        flex-direction: row;
-        gap: 32px;
+    .conocenos-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: stretch;
+    }
+
+    .conocenos-mapa {
+        height: 100%;
+    }
+
+    .conocenos-mapa iframe {
+        min-height: 360px;
     }
 }
 

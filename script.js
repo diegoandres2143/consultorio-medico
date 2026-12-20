@@ -334,6 +334,29 @@ $(document).ready(function () {
         $(this).hide();
     });
 
+    /* ---- Carrusel de Conócenos ---- */
+    let indiceCarrusel = 0;
+    const cantidadSlides = $(".carrusel-slide").length;
+
+    function mostrarSlide(indice) {
+        indiceCarrusel = (indice + cantidadSlides) % cantidadSlides;
+        $(".carrusel-trayecto").css("transform", "translateX(-" + (indiceCarrusel * 100) + "%)");
+        $(".carrusel-indicador")
+            .removeClass("activo")
+            .eq(indiceCarrusel)
+            .addClass("activo");
+    }
+
+    $(".carrusel-anterior").on("click", function () {
+        mostrarSlide(indiceCarrusel - 1);
+    });
+    $(".carrusel-siguiente").on("click", function () {
+        mostrarSlide(indiceCarrusel + 1);
+    });
+    $(".carrusel-indicador").on("click", function () {
+        mostrarSlide($(this).index());
+    });
+
     /* ---- FAQ acordeón ---- */
     $(".faq-pregunta").on("click", function () {
         const $item = $(this).closest(".faq-item");
