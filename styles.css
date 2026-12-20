@@ -747,6 +747,135 @@ button {
     text-align: left;
 }
 
+.subseccion-servicios {
+    max-width: 900px;
+    margin: 36px auto 28px;
+    text-align: center;
+}
+
+.subseccion-servicios-titulo {
+    margin: 0 0 12px;
+    color: #18334f;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.subseccion-servicios-descripcion {
+    margin: 0;
+    color: #53677d;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.subseccion-estetica {
+    margin-top: 72px;
+}
+
+.grid-tratamientos-esteticos {
+    margin-top: 28px;
+}
+
+.tarjeta-tratamiento {
+    height: 390px;
+}
+
+.tarjeta-tratamiento .tarjeta-frente,
+.tarjeta-tratamiento .tarjeta-atras {
+    border-radius: 16px;
+}
+
+.tarjeta-tratamiento .tarjeta-frente {
+    padding: 20px;
+    justify-content: space-evenly;
+}
+
+.tarjeta-tratamiento .servicio-titulo {
+    color: #18334f;
+    margin: 8px 0;
+}
+
+.tratamiento-numero {
+    color: #2169b5;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.tarjeta-tratamiento .servicio-imagen-tratamiento {
+    width: min(100%, 220px);
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid rgba(33, 105, 181, .16);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(24, 51, 79, .12);
+    margin: 0 auto;
+}
+
+.tarjeta-tratamiento .tarjeta-atras {
+    display: block;
+    overflow-y: auto;
+    padding: 20px;
+    color: #53677d;
+    text-align: left;
+}
+
+.tratamiento-contenido .servicio-titulo {
+    color: #18334f;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+.tarjeta-tratamiento .servicio-descripcion {
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tratamiento-indicacion {
+    margin: 10px 0;
+    color: #374e66;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.tratamiento-notas {
+    margin: 12px 0 0;
+    color: #2169b5;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.45;
+}
+
+.tratamiento-crema .tarjeta-frente,
+.tratamiento-crema .tarjeta-atras {
+    background: #fffaf3;
+}
+
+.tratamiento-verde .tarjeta-frente,
+.tratamiento-verde .tarjeta-atras {
+    background: #f7fff8;
+}
+
+.tratamiento-celeste .tarjeta-frente,
+.tratamiento-celeste .tarjeta-atras {
+    background: #edfbfc;
+}
+
+.tratamiento-lila .tarjeta-frente,
+.tratamiento-lila .tarjeta-atras {
+    background: #faf7ff;
+}
+
+.tratamiento-rosa .tarjeta-frente,
+.tratamiento-rosa .tarjeta-atras {
+    background: #fff0ef;
+}
+
+.tratamiento-amarillo .tarjeta-frente,
+.tratamiento-amarillo .tarjeta-atras {
+    background: #ffffef;
+}
+
 /* ============ CÓMO FUNCIONA ============ */
 .seccion-como-funciona {
     padding: 80px 0;
