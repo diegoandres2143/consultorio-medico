@@ -301,8 +301,30 @@ $(document).ready(function () {
     if (window.emailjs) emailjs.init({ publicKey: CLAVE_PUBLICA_EMAILJS });
 
     /* ---- Menú móvil ---- */
-    $("#boton-menu").on("click", function () {
-        $("#menu-principal").toggleClass("abierto");
+    const $menuPrincipal = $("#menu-principal");
+    const $navegacion = $("#navegacion");
+    const $botonMenu = $("#boton-menu");
+    const $iconoMenu = $botonMenu.find("i");
+
+    function actualizarMenuMovil(abierto) {
+        $menuPrincipal.toggleClass("abierto", abierto);
+        $navegacion.toggleClass("menu-abierto", abierto);
+        $botonMenu
+            .attr("aria-expanded", abierto ? "true" : "false")
+            .attr("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+        $iconoMenu
+            .toggleClass("fa-bars", !abierto)
+            .toggleClass("fa-xmark", abierto);
+    }
+
+    $botonMenu.on("click", function () {
+        actualizarMenuMovil(!$menuPrincipal.hasClass("abierto"));
+    });
+    $menuPrincipal.find(".menu-enlace").on("click", function () {
+        const idDestino = this.hash.slice(1);
+        const seccionDestino = document.getElementById(idDestino);
+        if (seccionDestino) seccionDestino.classList.add("sin-animacion-navegacion");
+        actualizarMenuMovil(false);
     });
 
     /* ---- Flip cards de servicios ---- */

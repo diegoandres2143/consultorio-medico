@@ -110,6 +110,14 @@ button {
 }
 
 /* ============ NAVEGACIÓN ============ */
+.sin-animacion-navegacion[data-aos],
+.sin-animacion-navegacion [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
 .navegacion {
     background-color: #023e73c2;
     color: #fff;
@@ -120,6 +128,17 @@ button {
     width: 95%;
     z-index: 50;
     border-radius: 20px;
+}
+
+#inicio,
+#sobre-nosotros,
+#biografia,
+#conocenos,
+#servicios,
+#como-funciona,
+#escribenos,
+#faq {
+    scroll-margin-top: 90px;
 }
 
 .navegacion-fila {
@@ -196,14 +215,44 @@ button {
     border-radius: 9999px;
     text-align: center;
     color: #041935;
-    transition: background-color .3s, color .3s;
+    transition: background-color .3s, color .3s, border-color .3;
     background-color: #ffffff;
     font-weight: 500;
 }
 
 .menu-enlace:hover {
-    background-color: #0FAEBF;
+    background-color: #059dad;
     color: #fff;
+    border-color: #059dad;
+}
+
+@media (max-width: 1279px) {
+    .navegacion.menu-abierto {
+        border-radius: 20px 20px 0 0;
+    }
+
+    .menu-principal {
+        background-color: #041935cb;
+        border: 1px solid rgba(184, 250, 255, .35);
+        border-top: 0;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 12px 24px rgba(2, 34, 65, .2);
+    }
+
+    .menu-enlace {
+        border: 1px solid rgba(184, 250, 255, .35);
+        border-radius: 12px;
+        color: #fff;
+        text-align: left;
+        background-color: transparent;
+    }
+
+    .menu-enlace:hover,
+    .menu-enlace:focus-visible {
+        border-color: #b8faff;
+        background-color: #0c91a0da;
+        color: #fff;
+    }
 }
 
 @media (min-width: 1280px) {
@@ -488,6 +537,7 @@ button {
 }
 
 .conocenos-grid {
+    --conocenos-media-height: 320px;
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
@@ -503,6 +553,7 @@ button {
 }
 
 .carrusel-viewport {
+    height: var(--conocenos-media-height);
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(2, 62, 115, .18);
@@ -510,12 +561,13 @@ button {
 
 .carrusel-trayecto {
     display: flex;
+    height: 100%;
     transition: transform .45s ease;
 }
 
 .carrusel-slide {
     flex: 0 0 100%;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -567,17 +619,29 @@ button {
 }
 
 .carrusel-indicador {
-    width: 10px;
-    height: 10px;
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
     padding: 0;
-    border: 0;
+    border: 2px solid #0000002c;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .55);
+    background: #004c9c;
     cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease;
 }
 
 .carrusel-indicador.activo {
-    background: #b8faff;
+    background: #fff;
+}
+
+.carrusel-indicador:hover {
+    background: #fff;
+    transform: scale(1.12);
+}
+
+.carrusel-indicador:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
 .conocenos-mapa {
@@ -589,8 +653,8 @@ button {
 
 .conocenos-mapa iframe {
     width: 100%;
-    height: 100%;
-    min-height: 320px;
+    height: var(--conocenos-media-height);
+    min-height: 0;
     border: 0;
     border-radius: 12px;
     background: #fff;
@@ -623,15 +687,13 @@ button {
     .conocenos-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
+        --conocenos-media-height: 360px;
     }
 
     .conocenos-mapa {
         height: 100%;
     }
 
-    .conocenos-mapa iframe {
-        min-height: 360px;
-    }
 }
 
 /* ============ SERVICIOS ============ */
@@ -756,8 +818,9 @@ button {
 .subseccion-servicios-titulo {
     margin: 0 0 12px;
     color: #18334f;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
+    text-align: left;
 }
 
 .subseccion-servicios-descripcion {
@@ -765,6 +828,7 @@ button {
     color: #53677d;
     font-size: 17px;
     line-height: 1.65;
+    text-align: left;
 }
 
 .subseccion-estetica {
@@ -818,10 +882,21 @@ button {
     text-align: left;
 }
 
-.tratamiento-contenido .servicio-titulo {
-    color: #18334f;
-    font-size: 18px;
-    line-height: 1.35;
+.tratamiento-contenido {
+    display: flex;
+    flex-direction: column;
+    padding-top: 10px;
+    gap: 12px;
+    min-height: 100%;
+}
+
+.tratamiento-titulo-atras {
+    margin: 0;
+    text-align: center;
+}
+
+.tratamiento-contenido > p {
+    margin: 0;
 }
 
 .tarjeta-tratamiento .servicio-descripcion {
@@ -897,9 +972,18 @@ button {
     text-align: center;
 }
 
-.paso-emoji {
-    font-size: 36px;
+.paso-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
     margin-bottom: 16px;
+    color: #0FAEBF;
+    width: 60px;
+    height: 60px;
+    padding: 20px;
+    border: 3px solid #119da783;
+    border-radius: 12px;
 }
 
 .paso-titulo {
@@ -907,7 +991,7 @@ button {
     line-height: 28px;
     font-weight: 600;
     color: #32628C;
-    margin: 0 0 12px 0;
+    margin: 24px 0 12px 0;
 }
 
 /* ============ ESCRÍBENOS ============ */
@@ -1182,6 +1266,21 @@ textarea.entrada {
     font-weight: 600;
 }
 
+.faq-pregunta-texto {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.faq-icono-pregunta {
+    flex: 0 0 20px;
+    color: #0FAEBF;
+    font-size: 18px;
+    text-align: center;
+}
+
 .faq-icono {
     transition: transform .2s;
     color: #023E73;
@@ -1201,15 +1300,11 @@ textarea.entrada {
     display: block;
 }
 
-.faq-icono-emoji {
-    margin-right: 8px;
-}
-
 /* ============ FOOTER ============ */
 .pie {
     background-color: #1A2536;
     color: #fff;
-    padding: 48px 0;
+    padding: 28px 0;
 }
 
 .pie-contenido {
@@ -1312,7 +1407,7 @@ textarea.entrada {
 
 .pie-separador {
     border: none;
-    border-top: 1px solid #fff;
+    border-top: 2px solid #ffffff70;
     margin: 0 0 24px 0;
 }
 
