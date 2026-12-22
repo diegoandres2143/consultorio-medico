@@ -810,9 +810,9 @@ button {
 }
 
 .subseccion-servicios {
-    max-width: 900px;
+    /* max-width: 1200px; */
     margin: 36px auto 28px;
-    text-align: center;
+    text-align: left;
 }
 
 .subseccion-servicios-titulo {
