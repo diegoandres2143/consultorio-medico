@@ -994,6 +994,38 @@ button {
     margin: 24px 0 12px 0;
 }
 
+@media (max-width: 767px) {
+    .paso {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+        align-items: start;
+        column-gap: 16px;
+        row-gap: 3px;
+        text-align: left;
+    }
+
+    .paso-icono {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: center;
+        margin: 0;
+    }
+
+    .paso-titulo {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        text-align: left;
+    }
+
+    .paso .parrafo {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+        text-align: left;
+    }
+}
+
 /* ============ ESCRÍBENOS ============ */
 .seccion-escribenos {
     padding: 80px 10px;
@@ -1234,6 +1266,66 @@ textarea.entrada {
     font-size: 12px;
     color: #32628C;
     text-decoration: underline;
+}
+
+@media (max-width: 360px) {
+    .seccion-escribenos {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .seccion-escribenos > .contenedor {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .grid-escribenos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .escribenos-formulario,
+    .formulario,
+    .captcha-contenedor {
+        min-width: 0;
+    }
+
+    .escribenos-formulario {
+        padding: 12px;
+    }
+
+    .subtitulo-formulario {
+        font-size: 18px;
+    }
+
+    .formulario {
+        gap: 12px;
+    }
+
+    .entrada {
+        padding: 8px 10px;
+        font-size: 15px;
+    }
+
+    .select-entrada {
+        padding-right: 32px;
+    }
+
+    .select-icono {
+        right: 10px;
+    }
+
+    .boton-enviar {
+        padding: 12px 16px;
+    }
+
+    .captcha-contenedor {
+        align-items: flex-start;
+    }
+
+    .captcha-contenedor .g-recaptcha {
+        transform: scale(.75);
+        transform-origin: top left;
+    }
 }
 
 /* ============ FAQ ============ */
