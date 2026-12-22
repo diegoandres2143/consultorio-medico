@@ -921,34 +921,12 @@ button {
     line-height: 1.45;
 }
 
-.tratamiento-crema .tarjeta-frente,
-.tratamiento-crema .tarjeta-atras {
-    background: #fffaf3;
-}
-
-.tratamiento-verde .tarjeta-frente,
-.tratamiento-verde .tarjeta-atras {
-    background: #f7fff8;
-}
-
-.tratamiento-celeste .tarjeta-frente,
-.tratamiento-celeste .tarjeta-atras {
+.tarjeta-tratamiento .tarjeta-frente {
     background: #edfbfc;
 }
 
-.tratamiento-lila .tarjeta-frente,
-.tratamiento-lila .tarjeta-atras {
-    background: #faf7ff;
-}
-
-.tratamiento-rosa .tarjeta-frente,
-.tratamiento-rosa .tarjeta-atras {
-    background: #fff0ef;
-}
-
-.tratamiento-amarillo .tarjeta-frente,
-.tratamiento-amarillo .tarjeta-atras {
-    background: #ffffef;
+.tarjeta-tratamiento .tarjeta-atras {
+    background: #fffaf3;
 }
 
 /* ============ CÓMO FUNCIONA ============ */
