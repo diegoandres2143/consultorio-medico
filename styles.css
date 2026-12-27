@@ -97,6 +97,7 @@ button {
 .parrafo {
     color: #002020;
     line-height: 24px;
+    text-align: justify;
 }
 
 .parrafo-grande {
@@ -487,6 +488,14 @@ button {
 
 .titulo-certificados {
     font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 10px 0;
+    color: #005040;
+}
+
+.subtitulo-certificados {
+    font-size: 16px;
     font-weight: 600;
     text-align: center;
     margin: 0 0 32px 0;
@@ -1614,7 +1623,7 @@ textarea.entrada {
 .modal-imagen.certificado-vertical {
     max-width: min(60vw, 560px);
     min-width: 320px;
-    max-height: calc(60vh - 48px);
+    max-height: calc(90vh - 48px);
 }
 
 .modal-imagen.certificado-horizontal {
