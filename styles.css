@@ -125,7 +125,7 @@ button {
     top: 10px;
     left: 50%;
     transform: translateX(-50%);
-    width: 95%;
+    width: calc(100% - 30px);
     z-index: 50;
     border-radius: 20px;
 }
@@ -199,8 +199,7 @@ button {
     display: block;
 }
 
-.menu-lista {
-    list-style: none;
+.menu-enlaces {
     margin: 0;
     padding: 0;
     display: flex;
@@ -268,7 +267,7 @@ button {
         padding: 0;
     }
 
-    .menu-lista {
+    .menu-enlaces {
         flex-direction: row;
         gap: 12px;
     }
