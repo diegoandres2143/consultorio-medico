@@ -24,6 +24,7 @@ let formulario = {
 let errores = {};
 let enviado = false;         // hasSubmitted
 let motivoTocado = false;    // motiveTouched
+let consentimientoDatos = false;
 let cargando = false;        // loading
 let tokenRecaptcha = null;   // recaptcha
 let tiempoBloqueo = 0;       // blockTime (ms)
@@ -98,6 +99,8 @@ function validarFormulario() {
         nuevosErrores.mensaje = "El mensaje debe tener al menos 10 caracteres.";
     if (formulario.mensaje && formulario.mensaje.length > 500)
         nuevosErrores.mensaje = "El mensaje no debe superar 500 caracteres.";
+    if (enviado && !consentimientoDatos)
+        nuevosErrores.consentimientoDatos = "Debes aceptar el tratamiento de tus datos para enviar el mensaje.";
 
     return nuevosErrores;
 }
@@ -105,7 +108,7 @@ function validarFormulario() {
 function mostrarErrores(nuevosErrores) {
     // Limpiar todos los errores
     $(".error-campo").removeClass("visible").text("");
-    $(".entrada").removeClass("error");
+    $(".entrada, .consentimiento-checkbox").removeClass("error");
 
     Object.keys(nuevosErrores).forEach(function (campo) {
         const $error = $("#error-" + campo);
@@ -219,6 +222,8 @@ function enviarFormulario() {
         nuevosErrores.tema = "Tema demasiado corto.";
     if (!formulario.mensaje || formulario.mensaje.length < 10)
         nuevosErrores.mensaje = "El mensaje debe tener al menos 10 caracteres.";
+    if (!consentimientoDatos)
+        nuevosErrores.consentimientoDatos = "Debes aceptar el tratamiento de tus datos para enviar el mensaje.";
     if (!tokenRecaptcha) nuevosErrores.recaptcha = "Completa el reCAPTCHA.";
 
     errores = nuevosErrores;
@@ -271,6 +276,7 @@ function enviarFormulario() {
             $("#formulario-contacto")[0].reset();
             enviado = false;
             motivoTocado = false;
+            consentimientoDatos = false;
             tokenRecaptcha = null;
             if (window.grecaptcha) {
                 try { grecaptcha.reset(); } catch (e) { }
@@ -404,7 +410,9 @@ $(document).ready(function () {
             const $campo = $(this);
             const nombre = $campo.attr("name");
 
-            if (nombre === "telefono") {
+            if (nombre === "consentimientoDatos") {
+                consentimientoDatos = $campo.is(":checked");
+            } else if (nombre === "telefono") {
                 // Filtrar sólo dígitos
                 const soloDigitos = $campo.val().replace(/[^0-9]/g, "");
                 $campo.val(soloDigitos);

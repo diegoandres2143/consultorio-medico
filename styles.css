@@ -1152,6 +1152,24 @@ button {
     margin-bottom: 4px;
 }
 
+.consentimiento-etiqueta {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+}
+
+.consentimiento-checkbox {
+    flex: 0 0 auto;
+    margin: 4px 0 0;
+    accent-color: #08997c;
+}
+
+.consentimiento-checkbox.error {
+    outline: 1px solid #ef4444;
+    outline-offset: 2px;
+}
+
 .entrada {
     width: 100%;
     padding: 8px 16px;
