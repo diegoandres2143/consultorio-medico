@@ -1198,13 +1198,13 @@ button {
 
 .dermatologia-tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
     gap: 16px;
 }
 
 .patologia-subseccion > .dermatologia-tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     grid-auto-rows: minmax(260px, auto);
 }
 
@@ -1212,17 +1212,18 @@ button {
     width: 100%;
     height: 100%;
     max-width: none;
-    grid-template-columns: minmax(100px, 40%) minmax(0, 1fr);
+    grid-template-columns: minmax(88px, 40%) minmax(0, 1fr);
 }
 
 .tarjeta-patologia {
     flex: 1 1 360px;
+    min-width: 0;
     max-width: 520px;
     /* min-width: 360px; */
     display: grid;
-    grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    grid-template-columns: minmax(120px, min(45%, 180px)) minmax(0, 1fr);
     align-items: center;
-    gap: 24px;
+    gap: 16px;
     padding: 16px;
     background: #FFFCF5;
     border: 1px solid #E5D7AF;
@@ -1240,6 +1241,7 @@ button {
 
 .patologia-contenido {
     display: grid;
+    min-width: 0;
     gap: 8px;
 }
 
@@ -1248,12 +1250,14 @@ button {
     font-size: 18px;
     font-weight: 700;
     line-height: 1.4;
+    overflow-wrap: anywhere;
 }
 
 .patologia-descripcion {
     color: #34584A;
     font-size: 15px;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 .grid-tratamientos-esteticos {
@@ -1346,6 +1350,176 @@ button {
     color: #07382B;
 }
 
+.subseccion-estetica-laser {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid #D7C8A6;
+}
+
+.subseccion-estetica-laser > .subseccion-servicios {
+    margin: 0 0 20px;
+}
+
+.subseccion-estetica-laser .subseccion-servicios-titulo {
+    color: #07382B;
+}
+
+.subseccion-estetica-laser .subseccion-servicios-descripcion {
+    color: #4B6258;
+}
+
+.grid-laser-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-laser-servicio {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #F5F0E4;
+    border: 1px solid #D7C8A6;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(7, 56, 43, .08);
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.tarjeta-laser-servicio:hover {
+    background: #eedfb4;
+    border-color: #A98235;
+    box-shadow: 0 10px 22px rgba(7, 56, 43, .13);
+    transform: translateY(-2px);
+}
+
+.laser-servicio-imagen {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #E5F1E9;
+    border: 2px dashed #A98235;
+    border-radius: 12px;
+}
+
+.laser-servicio-contenido {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.laser-servicio-titulo {
+    margin: 0;
+    color: #07382B;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.laser-servicio-precio,
+.laser-servicio-sesion {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.laser-servicio-precio {
+    margin-top: auto;
+    color: #6D542D;
+    font-weight: 700;
+}
+
+.laser-servicio-sesion {
+    color: #0B684E;
+    font-weight: 600;
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon {
+    background: #0F4D44;
+    border-color: #A98235;
+    box-shadow: 0 4px 16px rgba(7, 56, 43, .08);
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon + .dermatologia-acordeon {
+    margin-top: 20px;
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon:hover,
+.subseccion-depilacion-diodo > .dermatologia-acordeon[open] {
+    border-color: #A98235;
+    box-shadow: 0 8px 20px rgba(7, 56, 43, .12);
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon > .dermatologia-acordeon-resumen {
+    background: #F5F0E4;
+    color: #07382B;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon > .dermatologia-acordeon-resumen::after {
+    border-color: #A98235;
+}
+
+.subseccion-depilacion-diodo > .dermatologia-acordeon > .dermatologia-acordeon-resumen:hover,
+.subseccion-depilacion-diodo > .dermatologia-acordeon[open] > .dermatologia-acordeon-resumen {
+    color: #07382B;
+    background: #acdda2;
+}
+
+.subseccion-depilacion-diodo .dermatologia-acordeon-resumen:focus-visible,
+.subseccion-depilacion-diodo .dermatologia-subcategoria:focus-visible {
+    outline-color: #A98235;
+}
+
+.subseccion-depilacion-diodo .dermatologia-acordeon-cantidad,
+.subseccion-depilacion-diodo .dermatologia-subcategoria span {
+    color: #07382B;
+    background: #EEE4C9;
+    border-color: #D7C8A6;
+}
+
+.subseccion-depilacion-diodo .dermatologia-acordeon-contenido {
+    background: #0f4d44;
+    padding-top: 18px;
+}
+
+.laser-paquetes-contenido {
+    gap: 24px;
+}
+
+.laser-paquetes-separador {
+    width: calc(100% - 20px);
+    margin: 0 auto;
+    border: 0;
+    border-top: 2px solid #A98235;
+}
+
+.laser-paquete-grupo {
+    display: grid;
+    gap: 16px;
+}
+
+.laser-paquete-grupo > .dermatologia-subcategoria {
+    padding: 12px 14px;
+    color: #FFFCF5;
+    border-radius: 8px;
+    transition: background-color .2s ease, color .2s ease;
+    border: 2px solid #A98235;
+}
+
+.laser-paquete-grupo > .dermatologia-subcategoria::after {
+    border-color: #A98235;
+}
+
+.laser-paquete-grupo > .dermatologia-subcategoria:hover,
+.laser-paquete-grupo[open] > .dermatologia-subcategoria {
+    color: #F0CB78;
+    background: #176451;
+    border: 2px solid #C9A34A;
+}
+
 .tarjeta-tratamiento .tarjeta-frente {
     background: #E5F1E9;
 }
@@ -1355,6 +1529,10 @@ button {
 }
 
 @media (max-width: 480px) {
+    .grid-laser-servicios {
+        grid-template-columns: 1fr;
+    }
+
     .dermatologia-tarjetas {
         grid-template-columns: 1fr;
     }
