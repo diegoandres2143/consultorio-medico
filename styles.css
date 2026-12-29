@@ -584,7 +584,6 @@ button {
 }
 
 .conocenos-grid {
-    --conocenos-media-height: 320px;
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
@@ -600,7 +599,7 @@ button {
 }
 
 .carrusel-viewport {
-    height: var(--conocenos-media-height);
+    height: 320px;
     overflow: hidden;
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0, 48, 48, .18);
@@ -700,7 +699,7 @@ button {
 
 .conocenos-mapa iframe {
     width: 100%;
-    height: var(--conocenos-media-height);
+    height: 320px;
     min-height: 0;
     border: 0;
     border-radius: 12px;
@@ -734,7 +733,11 @@ button {
     .conocenos-grid {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items: stretch;
-        --conocenos-media-height: 360px;
+    }
+
+    .carrusel-viewport,
+    .conocenos-mapa iframe {
+        height: 360px;
     }
 
     .conocenos-mapa {
@@ -745,13 +748,6 @@ button {
 
 /* ============ SERVICIOS ============ */
 .seccion-servicios {
-    --servicios-esmeralda-oscuro: #07382B;
-    --servicios-esmeralda: #0B684E;
-    --servicios-esmeralda-claro: #E5F1E9;
-    --servicios-dorado: #A98235;
-    --servicios-dorado-claro: #F3E8C8;
-    --servicios-superficie: #FFFCF5;
-    --servicios-borde: #E5D7AF;
     padding: 80px 10px;
     background: #F3F8F4;
 }
@@ -794,12 +790,6 @@ button {
     transform: rotateY(180deg);
 }
 
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-    .tarjeta-volteable:hover .tarjeta-volteable-inner {
-        transform: rotateY(180deg);
-    }
-}
-
 .tarjeta-frente,
 .tarjeta-atras {
     position: absolute;
@@ -811,7 +801,7 @@ button {
 }
 
 .tarjeta-frente {
-    background: var(--servicios-dorado-claro);
+    background: #F3E8C8;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -819,7 +809,7 @@ button {
 }
 
 .tarjeta-atras {
-    background: var(--servicios-esmeralda-oscuro);
+    background: #07382B;
     color: #FFF8E7;
     transform: rotateY(180deg);
     display: flex;
@@ -835,12 +825,12 @@ button {
     font-weight: 700;
     margin: 0 0 16px 0;
     text-align: center;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     padding: 0 8px;
 }
 
 .servicio-titulo-atras {
-    color: var(--servicios-dorado-claro);
+    color: #F3E8C8;
 }
 
 .servicio-imagen {
@@ -848,13 +838,13 @@ button {
     width: 192px;
     object-fit: cover;
     border-radius: 12px;
-    border: 4px solid var(--servicios-dorado);
+    border: 4px solid #A98235;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, .1);
     margin: 0 auto 8px auto;
 }
 
 .servicio-ver {
-    color: var(--servicios-esmeralda);
+    color: #0B684E;
     font-size: 14px;
     margin-top: 8px;
     font-weight: 600;
@@ -876,7 +866,7 @@ button {
 
 .subseccion-servicios-titulo {
     margin: 0 0 12px;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     font-size: 26px;
     font-weight: 700;
     text-align: left;
@@ -890,8 +880,50 @@ button {
     text-align: left;
 }
 
-.subseccion-dermatologia {
+.grupo-servicios {
+    padding: 20px;
+    border-left: 4px solid;
+    border-radius: 12px;
+}
+
+.grupo-servicios-dermatologia {
     margin-top: 36px;
+    background: #E5F1E9;
+    border-left-color: #0B684E;
+}
+
+.grupo-servicios-estetica {
+    margin-top: 72px;
+    background: #F3E8C8;
+    border-left-color: #A98235;
+}
+
+.grupo-servicios-general {
+    margin-top: 72px;
+    background: #07382B;
+    border-left-color: #A98235;
+}
+
+.grupo-servicios > .subseccion-servicios {
+    margin: 0 0 24px;
+}
+
+.grupo-servicios-general .subseccion-servicios-titulo {
+    color: #FFFCF5;
+}
+
+.grupo-servicios-general .subseccion-servicios-descripcion {
+    color: #E5F1E9;
+}
+
+.grupo-servicios-general .tarjeta-atras {
+    background: #0B684E;
+}
+
+@media (max-width: 480px) {
+    .grupo-servicios {
+        padding: 14px;
+    }
 }
 
 .dermatologia-presentacion {
@@ -904,12 +936,102 @@ button {
 
 .dermatologia-valor {
     margin: 0;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     font-size: 17px;
 }
 
 .dermatologia-valor strong {
-    color: var(--servicios-dorado);
+    color: #A98235;
+}
+
+.dermatologia-preguntas {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: 104px;
+    margin: 20px 0;
+    padding: 16px 24px;
+    background:
+        radial-gradient(ellipse at 94% 12%, rgba(243, 232, 200, .82), transparent 38%),
+        linear-gradient(135deg, #FFFCF5, #F1E8D0 48%, #E5F1E9);
+    border: 1px solid #D7E3D9;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(7, 56, 43, .09), inset 0 1px 0 rgba(255, 255, 255, .9);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.dermatologia-preguntas::before {
+    position: absolute;
+    z-index: 0;
+    top: -70%;
+    bottom: -70%;
+    left: -45%;
+    width: 32%;
+    background: linear-gradient(90deg, transparent, rgba(201, 165, 83, .14) 35%, rgba(255, 255, 255, .7) 50%, rgba(201, 165, 83, .2) 68%, transparent);
+    content: "";
+    pointer-events: none;
+    transform: skewX(-22deg);
+    animation: dermatologia-reflejo-cristal 12s ease-in-out infinite;
+}
+
+@keyframes dermatologia-reflejo-cristal {
+    0%, 15% {
+        left: -45%;
+        opacity: 0;
+    }
+
+    30% {
+        opacity: .8;
+    }
+
+    70% {
+        opacity: .8;
+    }
+
+    85%, 100% {
+        left: 120%;
+        opacity: 0;
+    }
+}
+
+.dermatologia-preguntas:hover {
+    border-color: #C6D9CC;
+    box-shadow: 0 14px 30px rgba(7, 56, 43, .13), inset 0 1px 0 rgba(255, 255, 255, .9);
+    transform: translateY(-2px);
+}
+
+.dermatologia-preguntas:focus-visible {
+    outline: 2px solid #A98235;
+    outline-offset: 4px;
+}
+
+.dermatologia-pregunta {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 2.8em;
+    margin: 0;
+    color: #A98235;
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.35;
+}
+
+.dermatologia-pregunta-cursor {
+    display: inline-block;
+    margin-left: 3px;
+    color: #A98235;
+    font-weight: 400;
+    animation: dermatologia-cursor-parpadeo .8s steps(2, start) infinite;
+}
+
+@keyframes dermatologia-cursor-parpadeo {
+    to {
+        visibility: hidden;
+    }
 }
 
 .dermatologia-cta {
@@ -928,6 +1050,20 @@ button {
     line-height: 1.5;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .dermatologia-preguntas {
+        transition: none;
+    }
+
+    .dermatologia-preguntas::before {
+        animation: none;
+    }
+
+    .dermatologia-pregunta-cursor {
+        animation: none;
+    }
+}
+
 .dermatologia-lista {
     display: grid;
     gap: 14px;
@@ -936,8 +1072,8 @@ button {
 
 .dermatologia-acordeon {
     overflow: hidden;
-    background: var(--servicios-superficie);
-    border: 1px solid var(--servicios-borde);
+    background: #FFFCF5;
+    border: 1px solid #E5D7AF;
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(7, 56, 43, .08);
 }
@@ -948,7 +1084,7 @@ button {
     gap: 12px;
     min-height: 76px;
     padding: 18px 24px;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     cursor: pointer;
     list-style: none;
 }
@@ -962,8 +1098,8 @@ button {
     width: 10px;
     height: 10px;
     flex: 0 0 10px;
-    border-right: 2px solid var(--servicios-dorado);
-    border-bottom: 2px solid var(--servicios-dorado);
+    border-right: 2px solid #A98235;
+    border-bottom: 2px solid #A98235;
     content: "";
     transform: rotate(45deg) translateY(-3px);
     transition: transform .2s ease;
@@ -977,12 +1113,12 @@ button {
 
 .dermatologia-acordeon-resumen:hover,
 .dermatologia-acordeon[open] > .dermatologia-acordeon-resumen {
-    background: var(--servicios-esmeralda-claro);
+    background: #e5d7afb9;
 }
 
 .dermatologia-acordeon-resumen:focus-visible,
 .dermatologia-subcategoria:focus-visible {
-    outline: 3px solid var(--servicios-dorado);
+    outline: 3px solid #A98235;
     outline-offset: -3px;
 }
 
@@ -998,8 +1134,8 @@ button {
 .dermatologia-subcategoria span {
     flex: 0 0 auto;
     padding: 4px 10px;
-    color: var(--servicios-esmeralda-oscuro);
-    background: var(--servicios-dorado-claro);
+    color: #07382B;
+    background: #F3E8C8;
     border: 1px solid rgba(169, 130, 53, .28);
     border-radius: 999px;
     font-size: 13px;
@@ -1021,7 +1157,7 @@ button {
 
 .dermatologia-infeccion {
     padding-top: 12px;
-    border-top: 1px solid var(--servicios-borde);
+    border-top: 1px solid #E5D7AF;
 }
 
 .dermatologia-subcategoria {
@@ -1029,7 +1165,7 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    color: var(--servicios-esmeralda);
+    color: #0B684E;
     font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
@@ -1041,8 +1177,8 @@ button {
     width: 8px;
     height: 8px;
     margin-right: 4px;
-    border-right: 2px solid var(--servicios-dorado);
-    border-bottom: 2px solid var(--servicios-dorado);
+    border-right: 2px solid #A98235;
+    border-bottom: 2px solid #A98235;
     content: "";
     transform: rotate(45deg) translateY(-2px);
     transition: transform .2s ease;
@@ -1069,7 +1205,7 @@ button {
 .patologia-subseccion > .dermatologia-tarjetas {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    grid-auto-rows: 260px;
+    grid-auto-rows: minmax(260px, auto);
 }
 
 .patologia-subseccion .tarjeta-patologia {
@@ -1087,8 +1223,8 @@ button {
     align-items: center;
     gap: 24px;
     padding: 16px;
-    background: var(--servicios-superficie);
-    border: 1px solid var(--servicios-borde);
+    background: #FFFCF5;
+    border: 1px solid #E5D7AF;
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(7, 56, 43, .08);
 }
@@ -1096,8 +1232,8 @@ button {
 .patologia-imagen {
     width: 100%;
     aspect-ratio: 4 / 3;
-    background: var(--servicios-esmeralda-claro);
-    border: 2px dashed var(--servicios-dorado);
+    background: #E5F1E9;
+    border: 2px dashed #A98235;
     border-radius: 12px;
 }
 
@@ -1107,7 +1243,7 @@ button {
 }
 
 .patologia-titulo {
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.4;
@@ -1117,10 +1253,6 @@ button {
     color: #34584A;
     font-size: 15px;
     line-height: 1.6;
-}
-
-.subseccion-estetica {
-    margin-top: 72px;
 }
 
 .grid-tratamientos-esteticos {
@@ -1142,12 +1274,12 @@ button {
 }
 
 .tarjeta-tratamiento .servicio-titulo {
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     margin: 8px 0;
 }
 
 .tratamiento-numero {
-    color: var(--servicios-esmeralda);
+    color: #0B684E;
     font-size: 15px;
     font-weight: 700;
 }
@@ -1156,7 +1288,7 @@ button {
     width: min(100%, 220px);
     height: 150px;
     object-fit: cover;
-    border: 4px solid var(--servicios-dorado-claro);
+    border: 4px solid #F3E8C8;
     border-radius: 12px;
     box-shadow: 0 4px 10px rgba(0, 48, 48, .12);
     margin: 0 auto;
@@ -1166,7 +1298,7 @@ button {
     display: block;
     overflow-y: auto;
     padding: 20px;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     text-align: left;
 }
 
@@ -1195,7 +1327,7 @@ button {
 
 .tratamiento-indicacion {
     margin: 10px 0;
-    color: var(--servicios-esmeralda-oscuro);
+    color: #07382B;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.45;
@@ -1203,18 +1335,18 @@ button {
 
 .tratamiento-notas {
     margin: 12px 0 0;
-    color: var(--servicios-dorado);
+    color: #A98235;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.45;
 }
 
 .tarjeta-tratamiento .tarjeta-frente {
-    background: var(--servicios-esmeralda-claro);
+    background: #E5F1E9;
 }
 
 .tarjeta-tratamiento .tarjeta-atras {
-    background: var(--servicios-superficie);
+    background: #FFFCF5;
 }
 
 @media (max-width: 480px) {

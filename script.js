@@ -333,13 +333,95 @@ $(document).ready(function () {
         actualizarMenuMovil(false);
     });
 
+    /* ---- Preguntas rotativas de dermatología ---- */
+    const $rotadorPreguntas = $("#rotador-preguntas-dermatologicas");
+    const reducirMovimiento = window.matchMedia
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if ($rotadorPreguntas.length && !reducirMovimiento) {
+        if (typeof window.Typewriter !== "function") {
+            console.error("No se pudo cargar TypewriterJS; se mostrará la pregunta inicial.");
+        } else {
+            const preguntasRotativas = [
+                "¿Quieres saber más sobre el acné?",
+                "¿Te gustaría conocer mejor tu piel?",
+                "¿Te preguntas qué podrían ser esas manchitas?",
+                "¿Quieres saber qué puede causar una infección en la piel?",
+                "¿Tu piel se irrita, se reseca o te pica con frecuencia?",
+                "¿Has notado que una mancha o lunar cambió de aspecto?",
+                "¿El acné vuelve o no mejora con los cuidados que has probado?",
+                "¿Tienes enrojecimiento o descamación que persiste?",
+                "¿Tu piel se siente más sensible de lo habitual?",
+                "¿Te gustaría saber qué cuidado podría ser adecuado para tu piel?",
+                "¿Tienes una molestia recurrente que te gustaría revisar?",
+                "¿Te sientes cansado con frecuencia y quieres comentarlo con un médico?",
+            ];
+            const velocidadEscrituraMs = 120;
+            const velocidadBorradoMs = 65;
+            const pausaEntrePalabrasMs = 180;
+            const pausaEntrePreguntasMs = 5000;
+            const typewriter = new window.Typewriter("#pregunta-dermatologica", {
+                autoStart: false,
+                loop: true,
+                delay: velocidadEscrituraMs,
+                deleteSpeed: velocidadBorradoMs,
+                cursor: "|",
+                cursorBlink: true,
+                cursorClassName: "dermatologia-pregunta-cursor",
+                wrapperClassName: "dermatologia-pregunta-texto",
+                skipAddStyles: true,
+                parseHTML: false,
+                mergeTextNodes: true,
+                useGraphemeSplitter: true,
+            });
+            preguntasRotativas.forEach(function (pregunta) {
+                pregunta.split(/(\s+)/).forEach(function (segmento) {
+                    typewriter.typeString(segmento);
+                    if (/\S/.test(segmento)) {
+                        typewriter.pauseFor(pausaEntrePalabrasMs);
+                    }
+                });
+                typewriter.pauseFor(pausaEntrePreguntasMs).deleteAll(velocidadBorradoMs);
+            });
+            typewriter.start();
+            let punteroSobreRotador = false;
+            let focoEnRotador = false;
+
+            function actualizarEstadoRotador() {
+                if (document.hidden || punteroSobreRotador || focoEnRotador) {
+                    typewriter.pause();
+                } else {
+                    typewriter.start();
+                }
+            }
+
+            $rotadorPreguntas
+                .on("mouseenter", function () {
+                    punteroSobreRotador = true;
+                    actualizarEstadoRotador();
+                })
+                .on("mouseleave", function () {
+                    punteroSobreRotador = false;
+                    actualizarEstadoRotador();
+                })
+                .on("focusin", function () {
+                    focoEnRotador = true;
+                    actualizarEstadoRotador();
+                })
+                .on("focusout", function (event) {
+                    if (!event.relatedTarget || !this.contains(event.relatedTarget)) {
+                        focoEnRotador = false;
+                        actualizarEstadoRotador();
+                    }
+                });
+
+            document.addEventListener("visibilitychange", actualizarEstadoRotador);
+        }
+    }
+
     /* ---- Flip cards de servicios ---- */
     function alternarTarjetaVolteable(tarjeta) {
-        const $tarjeta = $(tarjeta);
-        const yaVolteada = $tarjeta.hasClass("volteada");
-
-        $(".tarjeta-volteable").removeClass("volteada");
-        if (!yaVolteada) $tarjeta.addClass("volteada");
+        tarjeta.classList.toggle("volteada");
     }
 
     $(".tarjeta-volteable").on("click keydown", function (e) {
