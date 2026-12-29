@@ -1013,7 +1013,7 @@ button {
     width: 100%;
     min-height: 2.8em;
     margin: 0;
-    color: #A98235;
+    color: #07382B;
     font-size: clamp(20px, 2.2vw, 24px);
     font-weight: 500;
     font-style: italic;
@@ -1023,7 +1023,7 @@ button {
 .dermatologia-pregunta-cursor {
     display: inline-block;
     margin-left: 3px;
-    color: #A98235;
+    color: #07382B;
     font-weight: 400;
     animation: dermatologia-cursor-parpadeo .8s steps(2, start) infinite;
 }
@@ -1197,8 +1197,8 @@ button {
 }
 
 .dermatologia-tarjetas {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
     gap: 16px;
 }
 
@@ -1218,6 +1218,7 @@ button {
 .tarjeta-patologia {
     flex: 1 1 360px;
     max-width: 520px;
+    /* min-width: 360px; */
     display: grid;
     grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
     align-items: center;
@@ -1341,6 +1342,10 @@ button {
     line-height: 1.45;
 }
 
+.tratamiento-precio {
+    color: #07382B;
+}
+
 .tarjeta-tratamiento .tarjeta-frente {
     background: #E5F1E9;
 }
@@ -1350,6 +1355,10 @@ button {
 }
 
 @media (max-width: 480px) {
+    .dermatologia-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
     .patologia-subseccion > .dermatologia-tarjetas {
         grid-template-columns: 1fr;
     }

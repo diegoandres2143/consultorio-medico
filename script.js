@@ -356,10 +356,10 @@ $(document).ready(function () {
                 "¿Tienes una molestia recurrente que te gustaría revisar?",
                 "¿Te sientes cansado con frecuencia y quieres comentarlo con un médico?",
             ];
-            const velocidadEscrituraMs = 120;
+            const velocidadEscrituraMs = 150;
             const velocidadBorradoMs = 65;
-            const pausaEntrePalabrasMs = 180;
-            const pausaEntrePreguntasMs = 5000;
+            const pausaEntrePalabrasMs = 160;
+            const pausaEntrePreguntasMs = 3000;
             const typewriter = new window.Typewriter("#pregunta-dermatologica", {
                 autoStart: false,
                 loop: true,
