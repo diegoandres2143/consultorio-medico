@@ -334,14 +334,19 @@ $(document).ready(function () {
     });
 
     /* ---- Flip cards de servicios ---- */
+    function alternarTarjetaVolteable(tarjeta) {
+        const $tarjeta = $(tarjeta);
+        const yaVolteada = $tarjeta.hasClass("volteada");
+
+        $(".tarjeta-volteable").removeClass("volteada");
+        if (!yaVolteada) $tarjeta.addClass("volteada");
+    }
+
     $(".tarjeta-volteable").on("click keydown", function (e) {
         if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
         if (e.type === "keydown") e.preventDefault();
 
-        const $tarjeta = $(this);
-        const yaVolteada = $tarjeta.hasClass("volteada");
-        $(".tarjeta-volteable").removeClass("volteada");
-        if (!yaVolteada) $tarjeta.addClass("volteada");
+        alternarTarjetaVolteable(this);
     });
 
     /* ---- Modal de certificados ---- */
@@ -384,6 +389,12 @@ $(document).ready(function () {
     $(".carrusel-indicador").on("click", function () {
         mostrarSlide($(this).index());
     });
+
+    const intervaloCarrusel = cantidadSlides > 1
+        ? setInterval(function () {
+            mostrarSlide(indiceCarrusel + 1);
+        }, 3000)
+        : null;
 
     /* ---- FAQ acordeón ---- */
     $(".faq-pregunta").on("click", function () {
@@ -459,5 +470,6 @@ $(document).ready(function () {
     /* ---- Limpieza ---- */
     $(window).on("unload", function () {
         clearInterval(intervalo);
+        clearInterval(intervaloCarrusel);
     });
 });
