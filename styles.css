@@ -1105,10 +1105,12 @@ button {
     transition: transform .2s ease;
 }
 
-.dermatologia-acordeon[open] > .dermatologia-acordeon-resumen::after,
-.patologia-subseccion[open] > .dermatologia-subcategoria::after,
-.dermatologia-infeccion[open] > .dermatologia-subcategoria::after {
+.dermatologia-acordeon[open] > .dermatologia-acordeon-resumen::after {
     transform: rotate(225deg) translate(-2px, -1px);
+}
+
+details[open] > .dermatologia-subcategoria::after {
+    transform: rotate(225deg);
 }
 
 .dermatologia-acordeon-resumen:hover,
@@ -1180,7 +1182,7 @@ button {
     border-right: 2px solid #A98235;
     border-bottom: 2px solid #A98235;
     content: "";
-    transform: rotate(45deg) translateY(-2px);
+    transform: rotate(45deg);
     transition: transform .2s ease;
 }
 
